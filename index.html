@@ -429,6 +429,42 @@ b.kday{display:inline-block;background:#FDF3D8;color:#7A5A10!important;border:1p
   .ck>li{padding-left:40px}.ck>li::before{left:16px}
 }
 @media print{ .tiles,.tile-hint{display:none!important} .tile-p{display:block!important} .sum{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+/* ── 낯선 말 풀이: 비교 카드·묶음 단추·용어 카드 ── */
+.cmp{background:var(--white);border-radius:var(--r);padding:16px 16px 14px;box-shadow:var(--sh);margin-bottom:16px}
+.cmp-t{font-size:.98rem;font-weight:800;color:var(--blue2);margin-bottom:12px}
+.cmp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cmp-c{border:1.5px solid var(--gray1);border-top:4px solid var(--gray2);border-radius:10px;padding:11px 12px 10px;background:#FCFCFB}
+.cmp-c.c-s{border-top-color:var(--green)}.cmp-c.c-e{border-top-color:var(--blue)}.cmp-c.c-x{border-top-color:var(--gold)}
+.cmp-n{font-size:1rem;font-weight:800;color:var(--dark);margin-bottom:7px}
+.cmp-c dl{margin:0}
+.cmp-c dt{font-size:.74rem;font-weight:800;color:var(--gray3);margin-top:7px}
+.cmp-c dt:first-child{margin-top:0}
+.cmp-c dd{margin:1px 0 0;font-size:.89rem;line-height:1.5;color:var(--dark);word-break:keep-all}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tchip{border:1.5px solid var(--sky2);background:var(--white);color:var(--blue2);border-radius:18px;padding:6px 13px;
+  font-size:.88rem;font-weight:700;font-family:inherit;cursor:pointer}
+.tchip:hover{background:#F4F8FC}
+.tchip.on{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.tgrp{margin-bottom:6px}
+.tgrp.off{display:none}
+.sh-s{font-size:.8rem;font-weight:700;color:var(--gray3);margin-left:4px}
+.term{background:var(--white);border:1.5px solid var(--gray1);border-radius:10px;padding:13px 15px 10px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.term-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px}
+.term-n{font-size:1.04rem;font-weight:800;color:var(--dark);word-break:keep-all}
+.term-a{font-size:.82rem;color:var(--gray3);word-break:keep-all}
+.term-w{margin-left:auto;font-size:.74rem;font-weight:800;padding:2px 8px;border-radius:6px;white-space:nowrap;align-self:center}
+.w-s{background:#EAF6F0;color:var(--green)}.w-e{background:#EEF4FB;color:var(--blue)}
+.w-c{background:#F1EDFA;color:var(--purple)}.w-x{background:var(--lemon);color:var(--gold)}
+.term-e{display:inline-block;margin-top:5px;font-size:.8rem;font-weight:700;color:#7A5A10;background:#FDF3D8;border:1px solid #EAD9A6;border-radius:6px;padding:0 7px}
+.term-d{font-size:.95rem;color:#4A4540;line-height:1.6;margin-top:4px;word-break:keep-all}
+.term-x{display:grid;grid-template-columns:72px 1fr;gap:8px 10px;margin:6px 0 2px;padding:10px 12px;background:var(--gray0);border-radius:8px}
+.term-x dt{font-size:.78rem;font-weight:800;color:var(--blue2);padding-top:2px}
+.term-x dd{margin:0;font-size:.9rem;line-height:1.65;color:#4A4540;word-break:keep-all}
+.term-x dd .dl{margin:0}
+.term-x dd .dl li{margin:0 0 3px}
+@media(max-width:600px){ .cmp-g{grid-template-columns:1fr} .cmp-c dl{display:grid;grid-template-columns:76px 1fr;gap:4px 8px} .cmp-c dt{margin-top:0} .cmp-c dd{margin:0} }
+@media(max-width:480px){ .term-x{grid-template-columns:1fr;gap:2px} .term-x dd{margin-bottom:6px} }
+@media print{ .tchips{display:none!important} .tgrp{display:block!important} }
 /* 학교 연장통 바로가기로 찾아온 자리 표시 */
 .qfind{animation:qfind 1.2s 3;border-radius:12px;scroll-margin-top:90px}
 @keyframes qfind{0%,40%{box-shadow:0 0 0 4px rgba(58,99,153,.45)}100%{box-shadow:0 0 0 0 rgba(58,99,153,0)}}
@@ -728,19 +764,46 @@ b.kday{display:inline-block;background:#FDF3D8;color:#7A5A10!important;border:1p
 <div class="wrap">
   <p class="stl">낯선 말 풀이</p>
   <p style="margin-bottom:10px"><button class="btn btn-s" style="padding:6px 14px;font-size:.88rem" onclick="goSc('s-home')">← 처음으로</button></p>
-  <p class="sub">학교에서 듣게 되는 말을 쉽게 풀었습니다. 눌러서 펼쳐 보세요.</p>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">전담기구 (학교폭력 전담기구) <span class="ar">▼</span></button><div class="acc-b">학교 안에서 학교폭력 사안을 맡는 모임입니다. 교감, 책임교사, 전문상담교사, 보건교사, 학부모(3분의 1 이상)로 꾸립니다. 사실 확인, 자체해결 요건 심의, 졸업 전 학생부 삭제 심의 등을 합니다. 심의위원회가 아니어서 회의록 작성 의무가 없고, 회의는 비공개가 원칙입니다.</div></div>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">심의위원회 (학교폭력대책심의위원회, 학폭위) <span class="ar">▼</span></button><div class="acc-b">교육지원청에 있는 위원회로, 학교폭력인지 판단하고 피해 학생 보호조치와 가해 학생 조치(1~9호)를 정합니다. 예전의 '학폭위'가 지금은 교육지원청 심의위원회입니다. 회의는 공개하지 않습니다.</div></div>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">생활교육위원회 (선도위원회) — 심의위원회와 다른가요? <span class="ar">▼</span></button><div class="acc-b">네, 다릅니다. <b>생활교육위원회</b>는 학교 안에 있는 위원회로, 흡연이나 휴대전화 규칙 위반처럼 <b>학교 규칙(학생생활규정)을 어긴 일</b>을 다루고 학교 징계를 정합니다. <b>학교폭력 사안은 생활교육위원회에서 다루면 안 되며</b>, 반드시 학교폭력 절차(전담기구·심의위원회)를 따릅니다.<br>· 생활교육위원회 출석을 통보받았는데 그날 갈 수 없다면 학교에 알리고 <b>날짜를 다시 잡아 달라고</b> 할 수 있습니다. 다시 잡은 날에도 나가지 않으면 서면 의견서로 대신하고, 그것도 내지 않으면 의견 없이 진행될 수 있습니다.<br>· 생활교육위원회 처분을 따르지 않으면, 학교 규칙에 정해져 있는 경우 그 일로 <b>다시 처분</b>을 받을 수 있습니다.<br>· 학생과 교사 사이에 일이 생기면 학생의 피해는 학교폭력(또는 아동학대) 절차로, 교사의 피해는 교육활동 침해 절차로 따로 다룹니다.</div></div>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">학교폭력제로센터 · 전담조사관 <span class="ar">▼</span></button><div class="acc-b">교육지원청에 있는 학교폭력 지원 조직입니다. 소속 <b>학교폭력 전담조사관</b>이 학교에 와서 사안을 조사하고, 피해 학생 지원·관계회복·법률 지원도 연결합니다.</div></div>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">학교장 자체해결 <span class="ar">▼</span></button><div class="acc-b">가벼운 사안(4가지 요건 충족)에서 피해 학생 측이 동의하면 심의위원회 없이 학교에서 마무리하는 제도입니다. 가해 학생 학생부에 적히지 않습니다.</div></div>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">분리 <span class="ar">▼</span></button><div class="acc-b">신고 직후 가해 관련 학생을 학교 안 별도 공간으로 최대 7일 떨어뜨려 두는 것입니다. 징계가 아니며, 피해 학생이 원하지 않으면 하지 않을 수 있습니다.</div></div>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">긴급조치 · 추인 <span class="ar">▼</span></button><div class="acc-b">심의위원회 결정 전에 학교장이 급히 하는 조치입니다. 피해 학생에게는 상담·일시보호·치료 등, 가해 학생에게는 서면사과·출석정지·학급교체 등이 있습니다. 가해 학생 긴급조치는 나중에 심의위원회가 그대로 인정('추인')해야 확정됩니다.</div></div>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">보호조치 · 가해학생 조치 <span class="ar">▼</span></button><div class="acc-b">보호조치는 피해 학생을 위한 조치(1·2·3·4·6호), 가해학생 조치는 1호 서면사과부터 9호 퇴학까지입니다. 학생부에는 가해학생 조치만 기재됩니다.</div></div>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">기재 유보 <span class="ar">▼</span></button><div class="acc-b">1~3호 조치를 기간 안에 이행하고 정해진 기간 동안 다른 사안으로 조치를 받지 않으면 학생부에 적지 않는 것입니다. 한 번만 가능합니다.</div></div>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">행정심판 · 행정소송 · 집행정지 <span class="ar">▼</span></button><div class="acc-b">결과에 불복하는 방법입니다. 행정심판은 시·도교육청 행정심판위원회에, 행정소송은 법원에 냅니다. 이렇게 해도 조치는 계속 효력이 있으며, 결과가 나올 때까지 조치를 멈추려면 따로 '집행정지'를 신청해야 합니다.</div></div>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">관계회복 프로그램 · 분쟁조정 <span class="ar">▼</span></button><div class="acc-b">관계회복은 양쪽이 동의할 때 대화와 사과로 일상 회복을 돕는 과정입니다. 분쟁조정은 치료비·위자료 같은 손해배상 합의를 심의위원회나 교육감이 도와주는 제도입니다.</div></div>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">특별교육 (부가 특별교육) <span class="ar">▼</span></button><div class="acc-b">가해 학생이 받는 교육입니다. 5호 조치로 받는 특별교육은 학생부에 기재되고, 다른 조치에 덧붙여 받는 '부가 특별교육'은 기재되지 않습니다. 이때 보호자도 교육을 받아야 합니다.</div></div>
+  <p class="sub">학교에서 듣게 되는 말을 쉽게 풀었습니다. 묶음을 고르거나 '자세히'를 눌러 보세요.</p>
+  <div class="cmp">
+    <p class="cmp-t">헷갈리는 세 기구 한눈에</p>
+    <div class="cmp-g">
+      <div class="cmp-c c-s"><p class="cmp-n">전담기구</p><dl><dt>어디에</dt><dd>학교</dd><dt>다루는 일</dt><dd>사실 확인, 자체해결 요건 심의</dd><dt>회의록 열람</dt><dd>해당 없음 (작성 의무 없음)</dd></dl></div>
+      <div class="cmp-c c-e"><p class="cmp-n">심의위원회</p><dl><dt>어디에</dt><dd>교육지원청</dd><dt>다루는 일</dt><dd>학교폭력 판단, 조치(1~9호) 결정</dd><dt>회의록 열람</dt><dd>신청하면 가능 (개인정보 제외)</dd></dl></div>
+      <div class="cmp-c c-x"><p class="cmp-n">생활교육위원회</p><dl><dt>어디에</dt><dd>학교</dd><dt>다루는 일</dt><dd>학교 규칙 위반 징계 (학교폭력은 다루지 않음)</dd><dt>회의록 열람</dt><dd>학교폭력 절차가 아님</dd></dl></div>
+    </div>
+  </div>
+  <div class="tchips" role="tablist" aria-label="용어 묶음">
+    <button type="button" class="tchip on" data-g="all" onclick="wordFilter('all')">전체</button>
+    <button type="button" class="tchip" data-g="org" onclick="wordFilter('org')">누가 다루나요</button>
+    <button type="button" class="tchip" data-g="proc" onclick="wordFilter('proc')">어떻게 진행되나요</button>
+    <button type="button" class="tchip" data-g="act" onclick="wordFilter('act')">어떤 조치가 있나요</button>
+    <button type="button" class="tchip" data-g="rec" onclick="wordFilter('rec')">기록과 불복</button>
+  </div>
+  <section class="tgrp" data-g="org">
+    <p class="sh bl">누가 다루나요 <span class="sh-s">기구</span></p>
+    <div class="term"><div class="term-h"><span class="term-n">전담기구</span><span class="term-a">학교폭력 전담기구</span><span class="term-w w-s">학교 안</span></div><p class="term-d">학교 안에서 학교폭력 사안을 맡는 모임</p><details class="ck-more"><summary>자세히</summary><dl class="term-x"><dt>누가</dt><dd>교감, 책임교사, 전문상담교사, 보건교사, 학부모(3분의 1 이상)</dd><dt>하는 일</dt><dd>사실 확인, 자체해결 요건 심의, 졸업 전 학생부 삭제 심의 등</dd><dt>알아둘 점</dt><dd>심의위원회가 아니어서 <b>회의록 작성 의무가 없고</b>, 회의는 비공개가 원칙입니다.</dd></dl></details></div>
+    <div class="term"><div class="term-h"><span class="term-n">심의위원회</span><span class="term-a">학교폭력대책심의위원회, 학폭위</span><span class="term-w w-e">교육지원청</span></div><p class="term-d">학교폭력인지 판단하고 조치를 정하는 위원회</p><details class="ck-more"><summary>자세히</summary><dl class="term-x"><dt>어디에</dt><dd>교육지원청</dd><dt>하는 일</dt><dd>학교폭력인지 판단하고 피해 학생 보호조치와 가해 학생 조치(1~9호)를 정합니다.</dd><dt>알아둘 점</dt><dd><ul class="dl"><li>예전의 '학폭위'가 지금은 교육지원청 심의위원회입니다.</li><li>회의는 공개하지 않지만, 학생·보호자가 신청하면 개인정보를 가리고 <b>회의록을 열람·복사</b>할 수 있습니다.</li></ul></dd></dl></details></div>
+    <div class="term"><div class="term-h"><span class="term-n">생활교육위원회</span><span class="term-a">선도위원회</span><span class="term-w w-s">학교 안</span></div><p class="term-d">학교 규칙을 어긴 일을 다루는 위원회 — 학교폭력은 다루지 않아요</p><details class="ck-more"><summary>자세히</summary><dl class="term-x"><dt>하는 일</dt><dd>흡연이나 휴대전화 규칙 위반처럼 <b>학교 규칙(학생생활규정)을 어긴 일</b>을 다루고 학교 징계를 정합니다.</dd><dt>알아둘 점</dt><dd><ul class="dl"><li><b>학교폭력 사안은 생활교육위원회에서 다루면 안 되며</b>, 반드시 학교폭력 절차(전담기구·심의위원회)를 따릅니다.</li><li>출석을 통보받았는데 그날 갈 수 없다면 학교에 알리고 <b>날짜를 다시 잡아 달라고</b> 할 수 있습니다. 다시 잡은 날에도 나가지 않으면 서면 의견서로 대신하고, 그것도 내지 않으면 의견 없이 진행될 수 있습니다.</li><li>처분을 따르지 않으면, 학교 규칙에 정해져 있는 경우 그 일로 <b>다시 처분</b>을 받을 수 있습니다.</li><li>학생과 교사 사이에 일이 생기면 학생의 피해는 학교폭력(또는 아동학대) 절차로, 교사의 피해는 교육활동 침해 절차로 따로 다룹니다.</li></ul></dd></dl></details></div>
+    <div class="term"><div class="term-h"><span class="term-n">학교폭력제로센터 · 전담조사관</span><span class="term-w w-e">교육지원청</span></div><p class="term-d">교육지원청의 학교폭력 지원 조직과 소속 조사관</p><details class="ck-more"><summary>자세히</summary><dl class="term-x"><dt>누가</dt><dd>학교폭력제로센터 소속 <b>학교폭력 전담조사관</b></dd><dt>하는 일</dt><dd>학교에 와서 사안을 조사하고, 피해 학생 지원·관계회복·법률 지원도 연결합니다.</dd><dt>알아둘 점</dt><dd>조사관은 사실을 확인할 뿐, 학교폭력인지나 조치 수준을 미리 말해 주지 않습니다.</dd></dl></details></div>
+  </section>
+  <section class="tgrp" data-g="proc">
+    <p class="sh bl">어떻게 진행되나요 <span class="sh-s">절차</span></p>
+    <div class="term"><div class="term-h"><span class="term-n">학교장 자체해결</span><span class="term-w w-s">학교</span></div><p class="term-d">가벼운 사안을 심의위원회 없이 학교에서 마무리하는 제도</p><details class="ck-more"><summary>자세히</summary><dl class="term-x"><dt>조건</dt><dd>4가지 요건(2주 이상 진단서 없음, 재산 피해 없음·복구, 지속적이지 않음, 보복 아님)을 모두 갖추고 <b>피해 학생 측이 동의</b>해야 합니다.</dd><dt>알아둘 점</dt><dd>가해 학생 학생부에 적히지 않습니다.</dd></dl></details></div>
+    <div class="term"><div class="term-h"><span class="term-n">분리</span><span class="term-w w-s">학교</span></div><p class="term-d">신고 직후 상대 학생을 학교 안 별도 공간으로 떨어뜨려 두는 것</p><details class="ck-more"><summary>자세히</summary><dl class="term-x"><dt>기간</dt><dd>최대 7일</dd><dt>알아둘 점</dt><dd>징계가 아니며, 피해 학생이 원하지 않으면 하지 않을 수 있습니다.</dd></dl></details></div>
+    <div class="term"><div class="term-h"><span class="term-n">긴급조치 · 추인</span><span class="term-w w-s">학교장</span></div><p class="term-e">쉬운 말 · 추인 = 그대로 인정</p><p class="term-d">심의위원회 결정 전에 학교장이 급히 하는 조치</p><details class="ck-more"><summary>자세히</summary><dl class="term-x"><dt>종류</dt><dd><ul class="dl"><li>피해 학생: 상담·일시보호·치료 등</li><li>가해 학생: 서면사과·출석정지·학급교체 등</li></ul></dd><dt>알아둘 점</dt><dd>가해 학생 긴급조치는 나중에 심의위원회가 그대로 인정('추인')해야 확정됩니다.</dd></dl></details></div>
+    <div class="term"><div class="term-h"><span class="term-n">관계회복 프로그램 · 분쟁조정</span><span class="term-w w-x">양쪽이 원할 때</span></div><p class="term-e">쉬운 말 · 분쟁조정 = 합의 도움</p><p class="term-d">관계를 되찾거나 손해배상 합의를 돕는 제도</p><details class="ck-more"><summary>자세히</summary><dl class="term-x"><dt>관계회복</dt><dd>양쪽이 동의할 때 대화와 사과로 일상 회복을 돕는 과정입니다.</dd><dt>분쟁조정</dt><dd>치료비·위자료 같은 손해배상 합의를 심의위원회나 교육감이 도와주는 제도입니다.</dd></dl></details></div>
+  </section>
+  <section class="tgrp" data-g="act">
+    <p class="sh bl">어떤 조치가 있나요 <span class="sh-s">조치</span></p>
+    <div class="term"><div class="term-h"><span class="term-n">보호조치 · 가해학생 조치</span><span class="term-w w-e">심의위원회 결정</span></div><p class="term-d">심의위원회가 피해·가해 학생에게 정하는 조치</p><details class="ck-more"><summary>자세히</summary><dl class="term-x"><dt>종류</dt><dd><ul class="dl"><li>보호조치: 피해 학생을 위한 조치(1·2·3·4·6호)</li><li>가해학생 조치: 1호 서면사과부터 9호 퇴학까지</li></ul></dd><dt>알아둘 점</dt><dd>학생부에는 가해학생 조치만 기재됩니다.</dd></dl></details></div>
+    <div class="term"><div class="term-h"><span class="term-n">특별교육</span><span class="term-a">부가 특별교육</span><span class="term-w w-x">가해 학생·보호자</span></div><p class="term-d">가해 학생이 받는 교육</p><details class="ck-more"><summary>자세히</summary><dl class="term-x"><dt>종류</dt><dd><ul class="dl"><li>5호 조치로 받는 특별교육: 학생부에 기재</li><li>다른 조치에 덧붙여 받는 '부가 특별교육': 기재되지 않음</li></ul></dd><dt>알아둘 점</dt><dd>이때 <b>보호자도</b> 교육을 받아야 합니다.</dd></dl></details></div>
+  </section>
+  <section class="tgrp" data-g="rec">
+    <p class="sh bl">기록과 불복</p>
+    <div class="term"><div class="term-h"><span class="term-n">기재 유보</span><span class="term-w w-x">학생부</span></div><p class="term-e">쉬운 말 · 유보 = 미뤄 둠</p><p class="term-d">1~3호 조치를 학생부에 적지 않고 미뤄 두는 것</p><details class="ck-more"><summary>자세히</summary><dl class="term-x"><dt>조건</dt><dd>1~3호 조치를 기간 안에 이행하고, 정해진 기간 동안 다른 사안으로 조치를 받지 않아야 합니다.</dd><dt>알아둘 점</dt><dd>한 번만 가능합니다.</dd></dl></details></div>
+    <div class="term"><div class="term-h"><span class="term-n">행정심판 · 행정소송 · 집행정지</span><span class="term-w w-c">교육청 · 법원</span></div><p class="term-e">쉬운 말 · 집행정지 = 조치 잠시 멈춤</p><p class="term-d">결과에 불복하는 방법</p><details class="ck-more"><summary>자세히</summary><dl class="term-x"><dt>어디에</dt><dd><ul class="dl"><li>행정심판: 시·도교육청 행정심판위원회</li><li>행정소송: 법원</li></ul></dd><dt>알아둘 점</dt><dd>이렇게 해도 조치는 계속 효력이 있습니다. 결과가 나올 때까지 조치를 멈추려면 따로 <b>'집행정지'</b>를 신청해야 합니다.</dd></dl></details></div>
+  </section>
 </div>
 </div>
 
@@ -901,6 +964,11 @@ function tileTog(btn){
   if(on&&p){ btn.classList.add('on'); btn.setAttribute('aria-expanded','true'); p.classList.add('on'); }
 }
 window.addEventListener('beforeprint',function(){ document.querySelectorAll('details.ck-more').forEach(function(d){ d.open=true; }); });
+
+function wordFilter(g){
+  document.querySelectorAll('#s-word .tchip').forEach(function(c){ c.classList.toggle('on',c.getAttribute('data-g')===g); });
+  document.querySelectorAll('#s-word .tgrp').forEach(function(x){ x.classList.toggle('off',g!=='all'&&x.getAttribute('data-g')!==g); });
+}
 
 function toggleAcc(btn){
   btn.classList.toggle('open');
@@ -1553,7 +1621,7 @@ var ROLE_LB={v:'피해 관련',p:'가해 관련',b:'서로 다툼',w:'목격·�
 var SC_INFO={'s-home':['x','처음 화면'],'s-v-sel':['v','피해 관련 학생 보호자'],'s-p-sel':['p','가해 관련 학생 보호자'],
   's-b-sel':['b','서로 다툰 일·잘 모르겠어요'],'s-w-sel':['w','목격·신고 학생 보호자'],'s-dis':['x','장애가 있는 아이'],
   's-type':['x','이것도 학교폭력인가요?'],'s-help':['x','도움받을 수 있는 곳'],'s-word':['x','낯선 말 풀이']};
-var BLK='.ib, .cl li, .ck > li, .num-c, .acc, .mg tbody tr, .tli';
+var BLK='.ib, .cl li, .ck > li, .num-c, .term, .cmp-c, .acc, .mg tbody tr, .tli';
 var SIDX=null, SCORPUS='';
 
 function nz(t){ return String(t||'').toLowerCase().replace(/[\s ]+/g,''); }
@@ -1561,7 +1629,8 @@ function txt(el,keep){
   if(!el) return '';
   var c=el.cloneNode(true);
   [].forEach.call(c.querySelectorAll('br'),function(b){ b.replaceWith(keep?'\n':' '); });
-  if(keep) [].forEach.call(c.querySelectorAll('li, .ln'),function(l){ l.insertBefore(document.createTextNode('\n'),l.firstChild); });
+  if(keep) [].forEach.call(c.querySelectorAll('li, .ln, dt, p'),function(l){ l.insertBefore(document.createTextNode('\n'),l.firstChild); });
+  if(keep) [].forEach.call(c.querySelectorAll('dt'),function(l){ l.appendChild(document.createTextNode(': ')); });
   var t=c.textContent.replace(/▼/g,'');
   return keep?t.replace(/[ \t\u00a0]+/g,' ').replace(/ *\n[\n ]*/g,'\n').trim():t.replace(/\s+/g,' ').trim();
 }
@@ -1592,6 +1661,8 @@ function headBody(el){
   else if(el.matches('.tli')){ head=txt(el.querySelector('.tt')); body=txt(el.querySelector('.tp'))+'\n'+txt(el.querySelector('.tb'),true); }
   else if(el.matches('tr')){ var td=el.children; head=(td[0]?txt(td[0])+' ':'')+(td[1]?txt(td[1]):''); body=[].slice.call(td,2).map(function(x){return txt(x);}).join(' · '); }
   else if(el.matches('.ck > li')){ var t=el.querySelector('.ck-t'), g=el.querySelector('.ck-tag'); head=txt(t)+(g?' ('+txt(g)+')':''); body=[txt(el.querySelector('.ck-d'),true),txt(el.querySelector('.ck-x'),true)].filter(Boolean).join('\n'); }
+  else if(el.matches('.term')){ var a=el.querySelector('.term-a'); head=txt(el.querySelector('.term-n'))+(a?' ('+txt(a)+')':''); body=[txt(el.querySelector('.term-e')),txt(el.querySelector('.term-d')),txt(el.querySelector('.term-x'),true)].filter(Boolean).join('\n'); }
+  else if(el.matches('.cmp-c')){ head=txt(el.querySelector('.cmp-n')); body=txt(el.querySelector('dl'),true); }
   else if(el.matches('.num-c')){ head=txt(el.querySelector('strong'))+' — '+txt(el.querySelector('span')); body=txt(el.querySelector('small')); }
   else if(el.matches('li')){ body=body.replace(/^[·\d]\s*/,''); }
   return {head:head, body:body};
@@ -1823,6 +1894,7 @@ function reveal(el){
   openAccOf(el);
   if(el.querySelectorAll) el.querySelectorAll('details').forEach(function(d){ d.open=true; });
   var d=el.closest('details'); if(d) d.open=true;
+  var tg=el.closest('.tgrp'); if(tg&&tg.classList.contains('off')) wordFilter('all');
   var tp=el.closest('.tile-p');
   if(tp&&!tp.classList.contains('on')){ var b=document.querySelector('.tile[data-p="'+tp.id+'"]'); if(b) tileTog(b); }
 }
