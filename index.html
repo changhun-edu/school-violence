@@ -342,13 +342,22 @@ header{padding-left:56px;padding-right:56px}
 .sr-item:hover{background:#F7FAFD;border-color:var(--sky2)}
 .sr-item.v{border-left-color:var(--blue)}.sr-item.p{border-left-color:var(--orange)}
 .sr-item.b{border-left-color:var(--green)}.sr-item.w{border-left-color:var(--purple)}
+.sr-item.best{border-width:2px;border-left-width:6px;padding:15px 16px;box-shadow:var(--sh)}
+.sr-item.best .sr-head{font-size:1.06rem}
+.sr-lb{font-size:.82rem;font-weight:800;color:var(--gold);margin:6px 2px 7px}
+.sr-lb.sub{color:var(--gray3);margin-top:16px;padding:0;background:none}
+.sr-more{display:block;width:100%;margin:4px 0 10px;padding:11px;border:1.5px dashed var(--sky2);border-radius:10px;
+  background:#F7FAFD;color:var(--blue2);font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+.sr-more:hover{background:var(--sky)}
+.sr-line{display:block}
+.sr-line+.sr-line{margin-top:3px}
 .sr-path{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:.78rem;color:var(--gray3);margin-bottom:5px}
 .sr-tag{font-weight:800;border-radius:4px;padding:1px 7px;background:var(--lemon);color:var(--gold)}
-.sr-item.v .sr-tag{background:#EEF4FB;color:var(--blue)}.sr-item.p .sr-tag{background:#FBF2EC;color:var(--orange)}
-.sr-item.b .sr-tag{background:#EAF6F0;color:var(--green)}.sr-item.w .sr-tag{background:#F1EDFA;color:var(--purple)}
+.sr-tag.t-v{background:#EEF4FB;color:var(--blue)}.sr-tag.t-p{background:#FBF2EC;color:var(--orange)}
+.sr-tag.t-b{background:#EAF6F0;color:var(--green)}.sr-tag.t-w{background:#F1EDFA;color:var(--purple)}
 .sr-head{display:block;font-size:.98rem;font-weight:800;color:var(--blue2);line-height:1.45;margin-bottom:3px;word-break:keep-all}
-.sr-snip{display:block;font-size:.9rem;color:var(--gray3);line-height:1.6;word-break:keep-all}
-.sr-item mark,.sr-snip mark{background:#FFE99A;color:var(--dark);border-radius:3px;padding:0 1px}
+.sr-snip{display:block;font-size:.9rem;color:#4A4540;line-height:1.65;word-break:keep-all}
+.sr-item mark,.sr-snip mark{background:linear-gradient(transparent 52%,#FFE58A 52%);color:inherit;font-weight:700;padding:0}
 .sr-empty{background:var(--white);border-radius:var(--r);padding:18px;box-shadow:var(--sh);font-size:.94rem;line-height:1.7;color:var(--gray3)}
 .sr-empty b{color:var(--dark)}
 .sr-note{font-size:.86rem;color:var(--orange);background:#FBF2EC;border-radius:8px;padding:8px 12px;margin-bottom:10px;line-height:1.5}
@@ -359,6 +368,27 @@ header{padding-left:56px;padding-right:56px}
   .srch-go{padding:0 14px}
 }
 @media print{ .hd-srch,.home-srch,#s-search .srch,#s-search .chips{display:none!important} }
+/* ── 읽기 쉽게: 목록 카드·줄 나눔·강조 줄이기 ── */
+.cl{background:var(--white);border:1.5px solid var(--gray1);border-radius:10px;overflow:hidden}
+.cl li{margin:0;border:none;border-radius:0;border-bottom:1px solid var(--gray0);padding:11px 14px;line-height:1.7}
+.cl li:last-child{border-bottom:none}
+.cl li .ci:not(.num){font-size:0;width:16px;height:16px;margin-top:4px;position:relative}
+.cl li .ci:not(.num)::before{content:'';position:absolute;left:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--sky2)}
+.cl.todo li .ci:not(.num)::before{left:5px;top:1px;width:5px;height:10px;border-radius:0;background:none;
+  border:solid var(--blue);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ib{line-height:1.75}
+.cl li,.ib,.acc-b,.tli .tb,.sr-head,.sr-snip{word-break:keep-all;overflow-wrap:anywhere}
+.ln{display:block}
+.ln+.ln{margin-top:3px}
+.dl{list-style:none;margin:5px 0 3px;padding:0}
+.dl li{position:relative;padding-left:15px;margin:4px 0;line-height:1.7}
+.dl li::before{content:'';position:absolute;left:4px;top:.72em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.4}
+.acc-b{color:#4A4540;line-height:1.8}
+.tli .tb{color:#4A4540}
+b.soft{font-weight:inherit!important;color:inherit!important}
+b.kday{display:inline-block;background:#FDF3D8;color:#7A5A10!important;border:1px solid #EAD9A6;border-radius:6px;
+  padding:0 6px;font-size:.93em;line-height:1.55;white-space:nowrap}
+@media print{ b.kday{border-color:#999;background:none} }
 /* 학교 연장통 바로가기로 찾아온 자리 표시 */
 .qfind{animation:qfind 1.2s 3;border-radius:12px;scroll-margin-top:90px}
 @keyframes qfind{0%,40%{box-shadow:0 0 0 4px rgba(58,99,153,.45)}100%{box-shadow:0 0 0 0 rgba(58,99,153,0)}}
@@ -659,7 +689,7 @@ header{padding-left:56px;padding-right:56px}
   <p class="stl">낯선 말 풀이</p>
   <p style="margin-bottom:10px"><button class="btn btn-s" style="padding:6px 14px;font-size:.88rem" onclick="goSc('s-home')">← 처음으로</button></p>
   <p class="sub">학교에서 듣게 되는 말을 쉽게 풀었습니다. 눌러서 펼쳐 보세요.</p>
-  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">전담기구 (학교폭력 전담기구) <span class="ar">▼</span></button><div class="acc-b">학교 안에서 학교폭력 사안을 맡는 모임입니다. 교감, 책임교사, 전문상담교사, 보건교사, 학부모(3분의 1 이상)로 꾸립니다. 사실 확인, 자체해결 요건 심의, 졸업 전 학생부 삭제 심의 등을 합니다.</div></div>
+  <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">전담기구 (학교폭력 전담기구) <span class="ar">▼</span></button><div class="acc-b">학교 안에서 학교폭력 사안을 맡는 모임입니다. 교감, 책임교사, 전문상담교사, 보건교사, 학부모(3분의 1 이상)로 꾸립니다. 사실 확인, 자체해결 요건 심의, 졸업 전 학생부 삭제 심의 등을 합니다. 심의위원회가 아니어서 회의록 작성 의무가 없고, 회의는 비공개가 원칙입니다.</div></div>
   <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">심의위원회 (학교폭력대책심의위원회, 학폭위) <span class="ar">▼</span></button><div class="acc-b">교육지원청에 있는 위원회로, 학교폭력인지 판단하고 피해 학생 보호조치와 가해 학생 조치(1~9호)를 정합니다. 예전의 '학폭위'가 지금은 교육지원청 심의위원회입니다. 회의는 공개하지 않습니다.</div></div>
   <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">생활교육위원회 (선도위원회) — 심의위원회와 다른가요? <span class="ar">▼</span></button><div class="acc-b">네, 다릅니다. <b>생활교육위원회</b>는 학교 안에 있는 위원회로, 흡연이나 휴대전화 규칙 위반처럼 <b>학교 규칙(학생생활규정)을 어긴 일</b>을 다루고 학교 징계를 정합니다. <b>학교폭력 사안은 생활교육위원회에서 다루면 안 되며</b>, 반드시 학교폭력 절차(전담기구·심의위원회)를 따릅니다.<br>· 생활교육위원회 출석을 통보받았는데 그날 갈 수 없다면 학교에 알리고 <b>날짜를 다시 잡아 달라고</b> 할 수 있습니다. 다시 잡은 날에도 나가지 않으면 서면 의견서로 대신하고, 그것도 내지 않으면 의견 없이 진행될 수 있습니다.<br>· 생활교육위원회 처분을 따르지 않으면, 학교 규칙에 정해져 있는 경우 그 일로 <b>다시 처분</b>을 받을 수 있습니다.<br>· 학생과 교사 사이에 일이 생기면 학생의 피해는 학교폭력(또는 아동학대) 절차로, 교사의 피해는 교육활동 침해 절차로 따로 다룹니다.</div></div>
   <div class="acc"><button class="acc-h" onclick="toggleAcc(this)">학교폭력제로센터 · 전담조사관 <span class="ar">▼</span></button><div class="acc-b">교육지원청에 있는 학교폭력 지원 조직입니다. 소속 <b>학교폭력 전담조사관</b>이 학교에 와서 사안을 조사하고, 피해 학생 지원·관계회복·법률 지원도 연결합니다.</div></div>
@@ -771,7 +801,7 @@ window.addEventListener('load',function(){
     showSc('s-search');
     var hits=runSearch(q,true);
     /* 바로가기(?q=)로 왔는데 결과가 하나뿐이면 그 자리로 바로 이동 */
-    if(!sc&&q&&hits.length===1&&!hits.partial) goHit(hits[0]);
+    if(!sc&&q&&hits.length===1&&!hits.partial) goHit(hits[0].e);
     return;
   }
   if(sc&&sc!=='s-search'&&document.getElementById(sc)){
@@ -782,6 +812,47 @@ window.addEventListener('load',function(){
     showSc('s-home');
   }
 });
+
+/* ── 읽기 쉽게 다듬기 ──
+   ① 상자 속 '· …' 줄을 진짜 목록으로  ② 한 줄에 굵은 글씨는 하나만(숫자가 든 것 우선)
+   ③ 기한(14일 이내 등)은 꼬리표로     ④ '할 일' 목록은 체크 표시 */
+function prettify(root){
+  if(!root) return;
+  root.querySelectorAll('.ib, .acc-b').forEach(function(el){
+    var brs=el.querySelectorAll('br'); if(!brs.length) return;
+    if(el.querySelector('ul,ol,p,div,table')) return;
+    for(var i=0;i<brs.length;i++) if(brs[i].parentElement!==el) return;
+    var out='', ul=[];
+    function flush(){ if(ul.length){ out+='<ul class="dl">'+ul.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'; ul=[]; } }
+    el.innerHTML.split(/<br\s*\/?>/i).forEach(function(part){
+      var t=part.trim(); if(!t) return;
+      if(/^·/.test(t)) ul.push(t.replace(/^·\s*/,''));
+      else { flush(); out+='<span class="ln">'+t+'</span>'; }
+    });
+    flush(); el.innerHTML=out;
+  });
+  var C='.cl li, .dl li, .ln, .tb, .ib, .acc-b, .sub, .role-note', G={}, keys=[];
+  root.querySelectorAll('b').forEach(function(b){
+    if(b.closest('.sr-item')) return;
+    var c=b.parentElement&&b.parentElement.closest(C); if(!c||!root.contains(c)) return;
+    var line=0; c.querySelectorAll('br').forEach(function(br){ if(br.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING) line++; });
+    if(!c._pid) c._pid=keys.length+1+'';
+    var k=c._pid+'_'+line; if(!G[k]){ G[k]=[]; keys.push(k); } G[k].push(b);
+  });
+  keys.forEach(function(k){
+    var bs=G[k], keep=bs.filter(function(b){return /\d/.test(b.textContent);})[0]||bs[0];
+    bs.forEach(function(b){ if(b!==keep) b.classList.add('soft'); });
+  });
+  root.querySelectorAll('b:not(.soft)').forEach(function(b){
+    var t=b.textContent.trim();
+    if(t.length<=14&&/^\D{0,3}\d/.test(t)&&/\d+\s*(일|주|시간|개월|년)/.test(t)&&!b.closest('.acc-h, .sr-item')) b.classList.add('kday');
+  });
+  root.querySelectorAll('ul.cl').forEach(function(ul){
+    var p=ul.previousElementSibling;
+    if(p&&p.matches('p.sh')&&/할 일|챙겨야|준비할|할 수 있는|해 두면/.test(p.textContent)) ul.classList.add('todo');
+  });
+}
+document.querySelectorAll('.screen:not(#s-det):not(#s-search) .wrap').forEach(prettify);
 
 function toggleAcc(btn){
   btn.classList.toggle('open');
@@ -814,6 +885,12 @@ var CONF_BODY=
   '· 서명하기 전에 꼼꼼히 읽고, 사실과 다른 부분은 <b>고쳐 달라고 요청</b>하세요.<br>'+
   '· 나중에 새로 알게 된 사실이나 자료는 <b>추가 확인서나 의견서</b>로 더 낼 수 있습니다.<br>'+
   '· 감정이 담긴 표현보다 확인된 사실 위주로 쓰는 것이 판단에 더 도움이 됩니다.';
+
+// 회의록 열람 (피해·가해 심의위원회 안내에서 함께 씀)
+var MEETING_BODY=
+  '<b>심의위원회 회의록(회의 기록)</b>은 볼 수 있습니다. 회의는 공개하지 않지만, 학생이나 보호자가 신청하면 이름·주민등록번호·주소 같은 개인정보와 위원 이름을 가리고 <b>열람·복사</b>할 수 있게 해 줍니다.<br>'+
+  '· <b>학교 전담기구 회의는 다릅니다.</b> 전담기구는 학교장 자체해결로 갈지 등을 정하는 <b>학교 안의 모임</b>이고 심의위원회가 아닙니다. 그래서 법에 정해진 <b>회의록 작성 의무가 없고</b>, 위의 회의록 열람·복사 규정도 적용되지 않습니다. 전담기구 회의도 <b>비공개가 원칙</b>입니다.<br>'+
+  '· 전담기구에서 무엇이 정해졌는지(자체해결 요건 충족 여부 등)는 학교에 물어 확인하세요.';
 
 // 1~3호 기재 유보 조건 (조치 안내·자체해결 안내에서 함께 씀)
 var YUBO_BODY=
@@ -887,16 +964,16 @@ v_1:{title:'신고 접수 직후 해야 할 일',col:'blue',
 
 v_2:{title:'사안조사 단계',col:'blue',
   steps:['신고·접수','사안조사','자체해결/심의','조치이행','사후지도'],act:1,
-  html:'<div class="ib"><strong>학교에서 조사를 진행합니다.</strong><br>보호자도 진술할 권리가 있으며, 의견서를 제출할 수 있습니다.</div>'+
+  html:'<div class="ib"><strong>학교가 사실을 확인하는 단계입니다</strong><br>보호자도 의견을 말하고 의견서를 낼 수 있습니다.</div>'+
     '<p class="sh bl">이 단계에서 할 일</p>'+
     '<ul class="cl">'+
-    '<li><span class="ci">·</span><span>자녀의 진술을 돕되 <b>과도하게 유도하지 않도록</b> 주의하세요.</span></li>'+
-    '<li><span class="ci">·</span><span>진단서, 사진, 메시지 등 <b>증거자료를 학교에 제출</b>하세요.</span></li>'+
-    '<li><span class="ci">·</span><span>보호자 확인서를 작성할 때 <b>피해 내용을 구체적으로 기재</b>하세요. (아래 \'확인서는 어떻게 쓰나요?\' 참고)</span></li>'+
-    '<li><span class="ci">·</span><span>학교는 사건을 알게 된 날부터 <b>14일 이내</b>(필요 시 7일 연장)에 조사, 자체해결 여부 결정 또는 심의위원회 개최 요청까지 마쳐야 합니다.</span></li>'+
+    '<li><span class="ci">·</span><span>자녀가 겪은 일을 <b>스스로 말하게</b> 하세요. 답을 정해 주거나 유도하지 마세요.</span></li>'+
+    '<li><span class="ci">·</span><span>진단서, 사진, 메시지 같은 <b>자료</b>를 학교에 내세요.</span></li>'+
+    '<li><span class="ci">·</span><span>보호자 확인서에는 피해 내용을 <b>구체적으로</b> 쓰세요. (아래 \'확인서는 어떻게 쓰나요?\' 참고)</span></li>'+
+    '<li><span class="ci">·</span><span>학교는 사건을 알게 된 날부터 <b>14일 이내</b>(필요하면 7일 연장)에 조사를 마치고, 자체해결 여부를 정하거나 심의위원회 개최를 요청합니다.</span></li>'+
     '</ul>'+
     '<div class="ib"><strong>조사는 이렇게 보호받으며 진행됩니다</strong><br>· 관련 학생은 <b>따로따로</b> 조사하고, 이동 동선과 면담 시간도 나눕니다<br>· 교무실처럼 열린 곳이 아닌 <b>상담실 등 독립된 공간</b>에서 이야기를 듣습니다<br>· 조사는 되도록 <b>수업 시간 밖</b>에 하고, 수업 중에 했다면 따로 배울 기회를 줍니다<br>· 학교는 사안을 줄이거나 <b>성급하게 화해를 권해서는 안 됩니다</b></div>'+
-    '<div class="ib or"><strong>진단서 제출 시기가 중요합니다</strong><br>신체·정신적 피해가 있다면 <b>학교 전담기구 심의일 전까지</b> 2주 이상 진단서를 제출하세요. 그 뒤에 내면 자체해결 요건 판단에 반영되지 않습니다.<br>진단서가 있으면 자체해결 대상에서 제외되어 반드시 심의위원회(학교폭력대책심의위원회)에서 처리됩니다.</div>'+
+    '<div class="ib or"><strong>2주 이상 진단서는 전담기구 심의 전까지 내세요</strong><br>몸이나 마음의 치료가 2주 이상 필요하다는 진단서는 <b>학교 전담기구 심의일 전까지</b> 내야 합니다.<br>늦게 내면 자체해결 판단에 반영되지 않습니다.<br>진단서를 내면 자체해결 대상에서 빠지고 심의위원회(학교폭력대책심의위원회)에서 처리됩니다.</div>'+
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">확인서는 어떻게 쓰나요? <span class="ar">▼</span></button><div class="acc-b">'+CONF_BODY+'</div></div>'+
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">비밀 보호는 어떻게 되나요? <span class="ar">▼</span></button><div class="acc-b">학교폭력 관련자의 <b>비밀 누설은 법으로 금지</b>되어 있습니다 (1년 이하 징역 또는 1천만원 이하 벌금).<br>자녀의 이름·주소 등 개인정보는 외부에 공개되어서는 안 됩니다.</div></div>'+
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">학교가 "학교폭력이 아니다"라고 하면 끝인가요? <span class="ar">▼</span></button><div class="acc-b">조사 결과 학교폭력이 아니라고 확인되면 학교 전담기구 회의를 거쳐 종결할 수 있습니다. 하지만 <b>피해 학생과 보호자가 심의위원회 개최를 요청하면 학교는 반드시 요청해야</b> 합니다. 이때 학교폭력 여부는 심의위원회가 판단합니다.</div></div>'+
@@ -942,6 +1019,7 @@ v_4:{title:'심의위원회 참석 준비',col:'blue',
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">심의위원회에는 누가 가나요? <span class="ar">▼</span></button><div class="acc-b">피해·가해 <b>학생과 보호자</b>가 각각 출석해 진술합니다. 교육지원청이 회의 일시·장소를 미리 알려 줍니다. 아이가 직접 말하기 힘들어하면 미리 학교나 교육지원청에 알려 서면 진술 등 방법을 상의하세요.<br>위원회는 필요하면 담임교사·책임교사 같은 학교 교직원이나 관련 전문가의 의견도 듣습니다. 회의에서 나온 개인별 발언 내용은 비밀로 보호됩니다.</div></div>'+
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">아이를 치료한 전문가 의견도 들어 달라고 할 수 있나요? <span class="ar">▼</span></button><div class="acc-b">네. 아이가 상담이나 치료를 받았다면 그 <b>상담 전문가나 전문의의 의견</b>을 들어 달라고 요청할 수 있고, 피해 학생 측이 요청하면 심의위원회는 <b>반드시</b> 의견을 들어야 합니다. 출석이 어려우면 서면으로도 됩니다.</div></div>'+
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">공정하지 않을 것 같은 위원이 있으면요? <span class="ar">▼</span></button><div class="acc-b">공정한 심의를 기대하기 어려운 사정이 있다면 그 이유를 적어 <b>기피신청</b>을 할 수 있습니다. 심의위원회가 의결로 받아들일지 정하며, 해당 위원은 그 의결에 참여하지 못합니다.</div></div>'+
+    '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">회의 기록을 나중에 볼 수 있나요? <span class="ar">▼</span></button><div class="acc-b">'+MEETING_BODY+'</div></div>'+
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">경찰 수사 중이면 심의가 미뤄지나요? <span class="ar">▼</span></button><div class="acc-b">심의위원회는 기한 안에 열리지만, 경찰 수사 중이거나 사실 확인이 어려운 사안은 <b>조치 결정을 유보</b>하고 추가 조사 뒤 다시 열 수 있습니다. 유보한 경우 그 사실과 이유를 서면으로 알려 줍니다. 이 기간에도 학교장은 긴급조치를 할 수 있습니다.</div></div>'+
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">치료비나 위자료 합의도 도와주나요? (분쟁조정) <span class="ar">▼</span></button><div class="acc-b">네. 피해·가해 학생이나 보호자 중 한쪽이 심의위원회(또는 교육감)에 <b>분쟁조정</b>을 서면으로 신청할 수 있습니다. 치료비·위자료 같은 손해배상 합의를 중립적인 위원이 도와줍니다.<br>신청 후 <b>5일 안에 시작</b>하고 <b>1개월 안에</b> 마칩니다. 한쪽이 거부하거나 고소·민사소송을 낸 경우에는 열리지 않거나 중지될 수 있습니다. 합의가 되어도 심의위원회 조치는 따로 결정되며, 합의 내용은 조치를 정할 때 참고될 수 있습니다.</div></div>'},
 
@@ -1019,7 +1097,7 @@ p_2:{title:'사안조사 단계',col:'orange',
     '<ul class="cl">'+
     '<li><span class="ci">·</span><span>학교 심의 전 <b>의견진술 기회</b>를 받을 권리가 있습니다</span></li>'+
     '<li><span class="ci">·</span><span>심의위원회 출석 전 <b>의견서를 제출</b>할 수 있습니다</span></li>'+
-    '<li><span class="ci">·</span><span>심의위원회 <b>회의록 열람·복사</b>를 신청할 수 있습니다 (개인정보 제외)</span></li>'+
+    '<li><span class="ci">·</span><span>심의위원회 <b>회의록 열람·복사</b>를 신청할 수 있습니다 (개인정보 제외 · 학교 전담기구 회의는 해당 없음)</span></li>'+
     '<li><span class="ci">·</span><span>결과에 이의가 있을 경우 <b>결과를 받은 날부터 90일 이내</b> 이의신청(행정심판) 가능합니다</span></li>'+
     '</ul>'+
     '<p class="sh or">이 단계에서 할 일</p>'+
@@ -1064,7 +1142,7 @@ p_4:{title:'심의위원회 참석 준비',col:'orange',
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">꼭 직접 출석해야 하나요? <span class="ar">▼</span></button><div class="acc-b">직접 출석해 진술하는 것이 원칙입니다. 사정이 있으면 <b>전화·화상·서면</b> 방식을 요청할 수 있으며, 받아들일지는 심의위원회가 정합니다. 자녀에게 장애가 있거나 한국어가 서툴면 <b>특수교육 전문가·통역</b> 지원을 요청하세요.</div></div>'+
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">공정하지 않을 것 같은 위원이 있으면요? <span class="ar">▼</span></button><div class="acc-b">공정한 심의를 기대하기 어려운 사정이 있다면 그 이유를 적어 <b>기피신청</b>을 할 수 있습니다. 심의위원회가 의결로 정하며, 해당 위원은 그 의결에 참여하지 못합니다.</div></div>'+
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">치료비 합의를 하고 싶어요 (분쟁조정) <span class="ar">▼</span></button><div class="acc-b">피해·가해 어느 쪽이든 심의위원회(또는 교육감)에 <b>분쟁조정</b>을 서면으로 신청할 수 있습니다. 치료비·위자료 같은 손해배상을 중립적인 위원이 조정합니다. 신청 후 <b>5일 안에 시작</b>해 <b>1개월 안에</b> 마칩니다.<br>합의가 되어도 조치는 따로 결정되지만, 합의 내용은 조치를 정할 때 <b>화해 정도</b>로 참고될 수 있습니다.</div></div>'+
-    '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">회의 내용을 나중에 볼 수 있나요? <span class="ar">▼</span></button><div class="acc-b">회의는 공개하지 않지만, 학생이나 보호자가 신청하면 <b>회의록 열람·복사</b>가 가능합니다. 이름·주소 등 개인정보와 위원 이름은 가리고 공개합니다.</div></div>'},
+    '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">회의 기록을 나중에 볼 수 있나요? <span class="ar">▼</span></button><div class="acc-b">'+MEETING_BODY+'</div></div>'},
 
 p_5:{title:'조치(1~9호) 안내',col:'orange',
   steps:['연락수신','사안조사','심의위원회','조치이행','사후지도'],act:3,
@@ -1142,6 +1220,7 @@ function renderDet(role,step){
       [].forEach.call(tr.children,function(td,i){ if(hs[i]) td.setAttribute('data-label',hs[i]); });
     });
   });
+  prettify(document.getElementById('det-body'));
   // 네비 버튼 DOM 삽입
   var nav=document.getElementById('det-nav');
   function addBtn(txt,fn){ var b=document.createElement('button'); b.className='btn btn-s'; b.textContent=txt; b.onclick=fn; nav.appendChild(b); }
@@ -1351,6 +1430,7 @@ var SYN={
   '행심':['행정심판'],'소송':['행정소송'],'불복':['이의신청','행정심판'],'항의':['이의신청'],'재심':['이의신청','행정심판'],
   '강전':['전학'],'강제전학':['전학'],'정학':['출석정지'],'반교체':['학급교체'],'반바꾸':['학급교체'],'반바뀌':['학급교체'],
   '접근금지':['접촉'],'연락금지':['접촉'],'퇴학':['퇴학처분','제9호'],
+  '회의기록':['회의록'],'회의내용':['회의록'],'전담기구회의':['전담기구'],'학교회의':['전담기구'],
   '기록':['기재'],'유보':['유보'],'기재유보':['유보'],'조건':['조건'],'남나':['기재'],'남아':['기재'],'남는':['기재'],'남지':['기재'],'적히':['기재','적'],'적혀':['기재','적'],'올라가':['기재'],
   '지워':['삭제'],'지우':['삭제'],'없어지':['삭제'],'지워지':['삭제'],
   '합의':['합의','분쟁조정','화해'],'화해':['관계회복','화해'],'사과문':['서면사과'],
@@ -1378,12 +1458,12 @@ var SYN={
 var VOCAB=['학생부','기재','삭제','유보','기한','기간','진단서','분리','전학','자체해결','심의위원회','심의','이의신청','행정심판','행정소송',
   '보호조치','출석','결석','사과','봉사','특별교육','출석정지','학급교체','긴급조치','증거','캡처','신고','조사','보복','접촉','장애',
   '치료비','과태료','집행정지','관계회복','분쟁조정','조사관','제로센터','회의록','기피','통역','딥페이크','성폭력','사이버','따돌림',
-  '경찰','변호사','법률','상담','치료','졸업','상급학교','진학','2주','90일','14일','21일','7일','보호자','교육','학교폭력','피해','가해','목격'];
+  '경찰','변호사','법률','상담','치료','졸업','상급학교','진학','2주','90일','14일','21일','7일','보호자','교육','학교폭력','피해','가해','목격','전담기구'];
 var STOP=['학폭','학교폭력','학교폭력에','학폭에','관련','어떻게','어떻게해','어떻게하나요','하나요','되나요','있나요','없나요','인가요','언제','뭐','무엇','무엇인가요','방법','알려','알려줘','알려주세요',
   '주세요','궁금','궁금해요','궁금합니다','우리','우리아이','아이','아이가','자녀','자녀가','저희','제가','좀','혹시','꼭','정말','그냥','해야','하면','되면','하는','되는','할수','수','것','거','때'];
 var PART=['에서는','에게서','으로는','이에요','인가요','되나요','하나요','있나요','없나요','할까요','인데요','에서','에게','으로','까지','부터','처럼',
   '이랑','하고','나요','까요','은','는','이','가','을','를','에','도','의','로','와','과','요','랑'];
-var CHIPS=['생기부 기재','진단서 2주','분리','이의신청 기한','CCTV 열람','자체해결','치료비','증거 캡처','보복','전학','관계회복','심의위원회 출석','긴급조치','익명 게시판'];
+var CHIPS=['생기부 기재','진단서 2주','분리','이의신청 기한','CCTV 열람','자체해결','치료비','증거 캡처','보복','전학','관계회복','심의위원회 출석','긴급조치','익명 게시판','회의록 열람'];
 var ROLE_LB={v:'피해 관련',p:'가해 관련',b:'서로 다툼',w:'목격·신고',x:'공통'};
 var SC_INFO={'s-home':['x','처음 화면'],'s-v-sel':['v','피해 관련 학생 보호자'],'s-p-sel':['p','가해 관련 학생 보호자'],
   's-b-sel':['b','서로 다툰 일·잘 모르겠어요'],'s-w-sel':['w','목격·신고 학생 보호자'],'s-dis':['x','장애가 있는 아이'],
@@ -1392,10 +1472,13 @@ var BLK='.ib, .cl li, .acc, .mg tbody tr, .tli';
 var SIDX=null, SCORPUS='';
 
 function nz(t){ return String(t||'').toLowerCase().replace(/[\s ]+/g,''); }
-function txt(el){
+function txt(el,keep){
   if(!el) return '';
-  var c=el.cloneNode(true); [].forEach.call(c.querySelectorAll('br'),function(b){ b.replaceWith(' '); });
-  return c.textContent.replace(/▼/g,'').replace(/\s+/g,' ').trim();
+  var c=el.cloneNode(true);
+  [].forEach.call(c.querySelectorAll('br'),function(b){ b.replaceWith(keep?'\n':' '); });
+  if(keep) [].forEach.call(c.querySelectorAll('li, .ln'),function(l){ l.insertBefore(document.createTextNode('\n'),l.firstChild); });
+  var t=c.textContent.replace(/▼/g,'');
+  return keep?t.replace(/[ \t\u00a0]+/g,' ').replace(/ *\n[\n ]*/g,'\n').trim():t.replace(/\s+/g,' ').trim();
 }
 function escH(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 
@@ -1418,11 +1501,11 @@ function secOf(el,root){
   return '';
 }
 function headBody(el){
-  var head='', body=txt(el);
-  if(el.matches('.acc')){ head=txt(el.querySelector('.acc-h')); body=txt(el.querySelector('.acc-b')); }
-  else if(el.matches('.ib')){ var s=el.querySelector(':scope > strong'); if(s){ head=txt(s); body=body.slice(head.length).trim()||body; } }
-  else if(el.matches('.tli')){ head=txt(el.querySelector('.tt')); body=txt(el.querySelector('.tp'))+' · '+txt(el.querySelector('.tb')); }
-  else if(el.matches('tr')){ var td=el.children; head=(td[0]?txt(td[0])+' ':'')+(td[1]?txt(td[1]):''); body=[].slice.call(td,2).map(txt).join(' · '); }
+  var head='', body=txt(el,true);
+  if(el.matches('.acc')){ head=txt(el.querySelector('.acc-h')); body=txt(el.querySelector('.acc-b'),true); }
+  else if(el.matches('.ib')){ var s=el.querySelector(':scope > strong, :scope > .ln:first-child > strong'); if(s){ head=txt(s); body=body.slice(head.length).trim()||body; } }
+  else if(el.matches('.tli')){ head=txt(el.querySelector('.tt')); body=txt(el.querySelector('.tp'))+'\n'+txt(el.querySelector('.tb'),true); }
+  else if(el.matches('tr')){ var td=el.children; head=(td[0]?txt(td[0])+' ':'')+(td[1]?txt(td[1]):''); body=[].slice.call(td,2).map(function(x){return txt(x);}).join(' · '); }
   else if(el.matches('li')){ body=body.replace(/^[·\d]\s*/,''); }
   return {head:head, body:body};
 }
@@ -1436,7 +1519,7 @@ function buildIndex(){
   Object.keys(D).forEach(function(k){
     var d=D[k], role=k.split('_')[0], box=document.createElement('div');
     box.innerHTML=d.html;
-    addEntry({role:role,page:d.title,sec:'',head:d.title,body:txt(box.querySelector('.ib'))||d.steps.join(' · '),go:{t:'det',k:k,i:-1},pg:1});
+    addEntry({role:role,page:d.title,sec:'',head:d.title,body:txt(box.querySelector('.ib'),true)||d.steps.join(' · '),go:{t:'det',k:k,i:-1},pg:1});
     blocksOf(box).forEach(function(el,i){
       var hb=headBody(el);
       addEntry({role:role,page:d.title,sec:secOf(el,box),head:hb.head,body:hb.body,go:{t:'det',k:k,i:i}});
@@ -1501,38 +1584,75 @@ function parseQuery(q){
   // 같은 묶음 중복 제거
   var seen={}; return groups.filter(function(g){ var k=g.join('|'); if(seen[k]) return false; seen[k]=1; return true; });
 }
+/* 붙어 다니는 두 낱말은 통째로 바꿔 찾기 (예: 회의 기록 → 회의록) */
+var PHRASE=[['회의 기록','회의록'],['회의 내용','회의록'],['학교 회의','전담기구'],['학생부 기록','학생부 기재'],['생기부 기록','생기부 기재']];
+function phraseFix(q){
+  var s=String(q||'').toLowerCase().replace(/\s+/g,' ');
+  PHRASE.forEach(function(p){ s=s.split(p[0]).join(p[1]); });
+  return s;
+}
 function doSearch(q){
   if(!SIDX) buildIndex();
-  var G=parseQuery(q), res=[];
-  if(!G.length) return {groups:G,hits:[]};
+  var G=parseQuery(phraseFix(q)), res=[];
+  if(!G.length){ var e0=[]; e0.extra=[]; return {groups:G,hits:e0}; }
+  /* 입력한 말 그대로 맞은 것을 비슷한 말로 맞은 것보다 앞에 둠 */
+  var origIn=G.map(function(alts){ return SCORPUS.indexOf(alts[0])>=0; });
   SIDX.forEach(function(e){
-    var m=0, sc=0;
-    G.forEach(function(alts){
-      var hit=false, s=0;
-      alts.forEach(function(a){
+    var m=0, om=0, sc=0;
+    G.forEach(function(alts,gi){
+      var hit=false, o=false, s=0;
+      alts.forEach(function(a,ai){
         var hn=e.n.indexOf(a)>=0, hh=e.nh.indexOf(a)>=0, hp=e.np.indexOf(a)>=0, hs=e.ns.indexOf(a)>=0;
-        if(hn||hp||hs){ hit=true; var v=(hn?10:0)+(hh?6:0)+(hp?4:0)+(hs?3:0); if(v>s) s=v; }
+        if(hn||hp||hs){
+          hit=true; var v=(hn?10:0)+(hh?6:0)+(hp?4:0)+(hs?3:0);
+          if(ai===0||!origIn[gi]) o=true; else v=Math.round(v/2);
+          if(v>s) s=v;
+        }
       });
-      if(hit){ m++; sc+=s; }
+      if(hit){ m++; sc+=s; if(o) om++; }
     });
-    if(m){ if(e.pg) sc-=3; res.push({e:e,m:m,s:sc}); }
+    if(m){ if(e.pg) sc-=3; res.push({e:e,m:m,om:om,s:sc}); }
   });
-  var full=res.filter(function(r){return r.m===G.length;}), partial=false, list=full;
+  var full=res.filter(function(r){return r.m===G.length;}), partial=false, list=full, extra=[];
   if(!full.length&&G.length>1){ list=res; partial=true; }
-  list.sort(function(a,b){ return b.m-a.m||b.s-a.s; });
-  var hits=list.slice(0,40).map(function(r){return r.e;});
-  hits.partial=partial;
+  else {
+    var prim=full.filter(function(r){return r.om===G.length;});
+    if(prim.length&&prim.length<full.length){ list=prim; extra=full.filter(function(r){return r.om<G.length;}); }
+  }
+  function by(a,b){ return b.m-a.m||b.s-a.s; }
+  list.sort(by); extra.sort(by);
+  /* 내용이 같은 안내(피해·가해 양쪽에 같은 답)는 하나로 합치기 */
+  var seen={};
+  function dedup(arr){
+    var out=[];
+    arr.forEach(function(r){
+      var k=nz(r.e.body).length>20?nz(r.e.body):nz(r.e.head+'|'+r.e.body);
+      if(seen[k]){ if(seen[k].roles.indexOf(r.e.role)<0) seen[k].roles.push(r.e.role); return; }
+      var h={e:r.e,roles:[r.e.role]}; seen[k]=h; out.push(h);
+    });
+    return out;
+  }
+  var hits=dedup(list).slice(0,40), ex=dedup(extra).slice(0,Math.max(0,40-hits.length));
+  hits.partial=partial; hits.extra=ex;
   return {groups:G,hits:hits};
 }
 
-/* 글 속 찾은 말에 형광펜 (띄어쓰기 무시) */
-function hl(text,alts,win){
-  var chars=[],idx=[],i;
-  for(i=0;i<text.length;i++){ if(!/\s/.test(text[i])){ chars.push(text[i].toLowerCase()); idx.push(i); } }
+/* 글 속 찾은 말에 형광펜 — 띄어쓰기를 건너 칠하지 않고, 한 곳에 최대 3군데까지 */
+var SPACED=[]; Object.keys(SYN).forEach(function(k){ SYN[k].forEach(function(v){ if(/\s/.test(v)) SPACED.push(nz(v)); }); });
+function hl(text,alts,win,maxMarks){
+  var chars=[],idx=[],gap=[],i,sp=false;
+  for(i=0;i<text.length;i++){ if(/\s/.test(text[i])){ sp=true; continue; } chars.push(text[i].toLowerCase()); idx.push(i); gap.push(sp); sp=false; }
   var s=chars.join(''), R=[];
-  alts.forEach(function(a){ if(!a) return; var p=0; while((p=s.indexOf(a,p))>=0){ R.push([idx[p],idx[p+a.length-1]+1]); p+=a.length; } });
+  alts.forEach(function(a){
+    if(!a) return; var p=0, cross=SPACED.indexOf(a)>=0;
+    while((p=s.indexOf(a,p))>=0){
+      var ok=true; if(!cross) for(var j=p+1;j<p+a.length;j++) if(gap[j]){ ok=false; break; }
+      if(ok) R.push([idx[p],idx[p+a.length-1]+1]); p++;
+    }
+  });
   R.sort(function(a,b){return a[0]-b[0];});
   var M=[]; R.forEach(function(r){ if(M.length&&r[0]<=M[M.length-1][1]) M[M.length-1][1]=Math.max(M[M.length-1][1],r[1]); else M.push(r.slice()); });
+  M=M.slice(0,maxMarks||3);
   var st=0,en=text.length;
   if(win&&text.length>win){
     var c0=M.length?M[0][0]:0; st=Math.max(0,c0-Math.floor(win*0.3)); en=Math.min(text.length,st+win); if(en-st<win) st=Math.max(0,en-win);
@@ -1541,6 +1661,14 @@ function hl(text,alts,win){
   M.forEach(function(r){ var a=Math.max(r[0],st), b=Math.min(r[1],en); if(a>=b||a<cur) return; out+=escH(text.slice(cur,a))+'<mark>'+escH(text.slice(a,b))+'</mark>'; cur=b; });
   out+=escH(text.slice(cur,en));
   return (st>0?'…':'')+out+(en<text.length?'…':'');
+}
+/* 미리보기: 찾은 말이 든 문장(목록 한 줄) 1~2개만 통째로 */
+function snippet(body,alts){
+  var ss=[];
+  String(body).split(/\n+/).forEach(function(line){ line.split(/(?<=[.?!])\s+/).forEach(function(x){ x=x.trim(); if(x) ss.push(x); }); });
+  var pick=ss.filter(function(x){ var n=nz(x); return alts.some(function(a){ return a&&n.indexOf(a)>=0; }); }).slice(0,2);
+  if(!pick.length) pick=ss.slice(0,1);
+  return pick.map(function(x){ return '<span class="sr-line">'+hl(x,alts,130,3)+'</span>'; }).join('');
 }
 
 var SHITS=[], STIMER=null;
@@ -1563,16 +1691,35 @@ function runSearch(q,setInput){
       '<a href="javascript:void(0)" onclick="goSc(\'s-help\')" style="color:var(--blue);font-weight:700">도움받을 수 있는 곳 보기 →</a></div>';
     return SHITS;
   }
-  cnt.innerHTML='<b>\''+escH(q)+'\'</b> 관련 안내 <b>'+SHITS.length+'</b>건'+(SHITS.length>=40?' (많이 맞는 순서로 40건까지)':'');
-  var html=SHITS.partial?'<p class="sr-note">입력한 낱말이 모두 함께 나오는 안내가 없어, 일부 낱말만 맞는 안내를 보여 드려요.</p>':'';
-  SHITS.forEach(function(e,i){
-    var head=e.head||e.sec||e.page, body=e.body;
+  var main=r.hits, extra=r.hits.extra||[], total=main.length+extra.length, SHOW=5;
+  SHITS=main.concat(extra); SHITS.partial=main.partial;
+  cnt.innerHTML='<b>\''+escH(q)+'\'</b> 관련 안내 <b>'+total+'</b>건';
+  function item(h,i){
+    var e=h.e, head=e.head||e.sec||e.page, body=e.body;
     if(nz(body)===nz(head)) body='';
-    html+='<button type="button" class="sr-item '+e.role+'" onclick="goHit(SHITS['+i+'])">'+
-      '<span class="sr-path"><span class="sr-tag">'+ROLE_LB[e.role]+'</span>'+escH(e.page)+(e.sec&&e.sec!==head?' › '+escH(e.sec):'')+'</span>'+
-      '<span class="sr-head">'+hl(head,alts,0)+'</span>'+
-      (body?'<span class="sr-snip">'+hl(body,alts,110)+'</span>':'')+'</button>';
+    var tags=h.roles.map(function(ro){ return '<span class="sr-tag t-'+ro+'">'+ROLE_LB[ro]+'</span>'; }).join('');
+    return '<button type="button" class="sr-item '+e.role+(i===0?' best':'')+'" onclick="goHit(SHITS['+i+'].e)">'+
+      '<span class="sr-path">'+tags+escH(e.page)+(e.sec&&e.sec!==head?' › '+escH(e.sec):'')+'</span>'+
+      '<span class="sr-head">'+hl(head,alts,0,3)+'</span>'+
+      (body?'<span class="sr-snip">'+snippet(body,alts)+'</span>':'')+'</button>';
+  }
+  var html=main.partial?'<p class="sr-note">입력한 낱말이 모두 함께 나오는 안내가 없어, 일부 낱말만 맞는 안내를 보여 드려요.</p>':'';
+  html+='<p class="sr-lb">가장 가까운 안내</p>'+item(main[0],0);
+  var rest='';
+  main.forEach(function(h,i){ if(i>0) rest+=item(h,i); });
+  if(extra.length){ rest+='<p class="sr-lb sub">비슷한 말로 찾은 안내</p>'; extra.forEach(function(h,j){ rest+=item(h,main.length+j); }); }
+  /* 처음엔 5건만 보이고 나머지는 '더 보기' */
+  var shown=0, vis='', hid='';
+  rest.split(/(?=<button type="button" class="sr-item|<p class="sr-lb sub">)/).forEach(function(chunk){
+    if(!chunk) return;
+    var isItem=chunk.indexOf('<button')===0;
+    if(shown<SHOW-1&&(isItem||vis)) { vis+=chunk; if(isItem) shown++; } else hid+=chunk;
   });
+  html+=vis;
+  if(hid){
+    var n=total-1-shown;
+    html+='<button type="button" class="sr-more" onclick="this.nextElementSibling.style.display=\'block\';this.remove()">관련 안내 '+n+'건 더 보기 ▼</button><div style="display:none">'+hid+'</div>';
+  }
   list.innerHTML=html;
   return SHITS;
 }
