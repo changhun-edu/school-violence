@@ -389,6 +389,46 @@ b.soft{font-weight:inherit!important;color:inherit!important}
 b.kday{display:inline-block;background:#FDF3D8;color:#7A5A10!important;border:1px solid #EAD9A6;border-radius:6px;
   padding:0 6px;font-size:.93em;line-height:1.55;white-space:nowrap}
 @media print{ b.kday{border-color:#999;background:none} }
+/* ── 공통 틀: ①요약 ②제목형 체크리스트 ③숫자 카드 ④갈래 타일 ── */
+.sum{background:linear-gradient(135deg,#2C3E5A,#3A6399);color:#fff;border-radius:var(--r);padding:16px 18px 14px;margin-bottom:14px;box-shadow:var(--sh)}
+.sum-t{font-size:.84rem;font-weight:800;opacity:.8;margin-bottom:9px;letter-spacing:-.01em}
+.sum ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.sum li{position:relative;padding-left:26px;font-size:.98rem;font-weight:700;line-height:1.5;word-break:keep-all}
+.sum li::before{content:'';position:absolute;left:6px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.num-c{background:var(--white);border:1.5px solid var(--gray1);border-radius:10px;padding:13px 8px 11px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.num-c strong{display:block;font-size:1.5rem;font-weight:900;color:var(--blue2);line-height:1.15;letter-spacing:-.02em}
+.num-c span{display:block;font-size:.86rem;font-weight:700;color:var(--dark);margin-top:5px;line-height:1.35;word-break:keep-all}
+.num-c small{display:block;font-size:.76rem;color:var(--gray3);margin-top:3px;line-height:1.35;word-break:keep-all}
+.ck{list-style:none;background:var(--white);border:1.5px solid var(--gray1);border-radius:10px;overflow:hidden;margin:0 0 14px;padding:0}
+.ck>li{position:relative;padding:13px 15px 12px 44px;border-bottom:1px solid var(--gray0)}
+.ck>li:last-child{border-bottom:none}
+.ck>li::before{content:'';position:absolute;left:19px;top:16px;width:6px;height:11px;border:solid var(--blue);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ck-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.ck-t{font-size:1.01rem;font-weight:800;color:var(--dark);line-height:1.45;word-break:keep-all}
+.ck-tag{font-size:.76rem;font-weight:800;padding:1px 8px;border-radius:6px;background:#FDF3D8;color:#7A5A10;border:1px solid #EAD9A6;white-space:nowrap}
+.ck-d{font-size:.93rem;color:#4A4540;line-height:1.65;margin-top:3px;word-break:keep-all}
+.ck-more{margin-top:4px}
+.ck-more summary{display:inline-block;cursor:pointer;font-size:.84rem;font-weight:700;color:var(--blue);list-style:none;padding:2px 0}
+.ck-more summary::-webkit-details-marker{display:none}
+.ck-more summary::after{content:' ▾'}
+.ck-more[open] summary::after{content:' ▴'}
+.ck-x{font-size:.9rem;color:#4A4540;line-height:1.7;margin-top:5px;padding:9px 12px;background:var(--gray0);border-radius:8px;word-break:keep-all}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px 12px;background:var(--white);border:1.5px solid var(--gray1);
+  border-radius:10px;cursor:pointer;font-family:inherit;font-size:.9rem;font-weight:700;color:var(--dark);line-height:1.3;word-break:keep-all;transition:all .18s}
+.tile svg{color:var(--blue)}
+.tile:hover{border-color:var(--blue);background:#F4F8FC}
+.tile.on{border-color:var(--blue);background:var(--sky);box-shadow:0 0 0 3px rgba(58,99,153,.15)}
+.tile-p{display:none;animation:fadeUp .25s ease}
+.tile-p.on{display:block}
+.tile-hint{font-size:.84rem;color:var(--gray3);margin:-2px 0 10px}
+@media(max-width:480px){
+  .tiles{grid-template-columns:1fr 1fr}
+  .nums{gap:6px}.num-c{padding:11px 4px 9px}.num-c strong{font-size:1.25rem}
+  .ck>li{padding-left:40px}.ck>li::before{left:16px}
+}
+@media print{ .tiles,.tile-hint{display:none!important} .tile-p{display:block!important} .sum{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
 /* 학교 연장통 바로가기로 찾아온 자리 표시 */
 .qfind{animation:qfind 1.2s 3;border-radius:12px;scroll-margin-top:90px}
 @keyframes qfind{0%,40%{box-shadow:0 0 0 4px rgba(58,99,153,.45)}100%{box-shadow:0 0 0 0 rgba(58,99,153,0)}}
@@ -854,6 +894,14 @@ function prettify(root){
 }
 document.querySelectorAll('.screen:not(#s-det):not(#s-search) .wrap').forEach(prettify);
 
+function tileTog(btn){
+  var wrap=btn.closest('.tiles'), ps=wrap.nextElementSibling, p=document.getElementById(btn.getAttribute('data-p')), on=!btn.classList.contains('on');
+  wrap.querySelectorAll('.tile').forEach(function(t){ t.classList.remove('on'); t.setAttribute('aria-expanded','false'); });
+  if(ps) ps.querySelectorAll('.tile-p').forEach(function(x){ x.classList.remove('on'); });
+  if(on&&p){ btn.classList.add('on'); btn.setAttribute('aria-expanded','true'); p.classList.add('on'); }
+}
+window.addEventListener('beforeprint',function(){ document.querySelectorAll('details.ck-more').forEach(function(d){ d.open=true; }); });
+
 function toggleAcc(btn){
   btn.classList.toggle('open');
   btn.nextElementSibling.classList.toggle('open');
@@ -909,22 +957,59 @@ var YUBO_BODY=
   '· 행정심판·소송에서 <b>집행정지</b>가 받아들여져 이행하지 못한 경우에는 그동안 기재가 보류됩니다. 청구가 기각되면 남은 이행 기간 안에 했는지에 따라 기재 여부가 정해집니다.<br>'+
   '· 결국 기재되더라도 1~3호는 <b>졸업과 동시에 삭제</b>됩니다.';
 
+/* 작은 선 아이콘 */
+function IC(d){ return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'; }
+
 var D={
 v_1:{title:'신고 접수 직후 해야 할 일',col:'blue',
   steps:['신고·접수','사안조사','학교장 자체해결/심의','조치이행','사후지도'],act:0,
-  html:'<div class="ib"><strong>신고가 접수되었습니다</strong><br>학교는 사건을 알게 된 날부터 <b>14일 이내</b>(필요하면 7일 연장)에 사안조사와 학교장 자체해결 여부 결정, 또는 심의위원회 개최 요청까지 마쳐야 합니다. 지금부터 챙겨야 할 것을 확인하세요.</div>'+
+  html:
+    '<div class="sum"><p class="sum-t">이 단계에서 꼭 기억할 것</p><ul>'+
+    '<li>진단서는 학교 전담기구 심의 전에 내기</li>'+
+    '<li>증거는 지우지 말고 따로 저장하기</li>'+
+    '<li>보복이나 추가 피해는 바로 학교에 알리기</li>'+
+    '</ul></div>'+
+    '<div class="nums">'+
+    '<div class="num-c"><strong>14일</strong><span>학교 조사·판단 기한</span><small>필요하면 7일 연장</small></div>'+
+    '<div class="num-c"><strong>24시간</strong><span>분리 방법 결정</span><small>접수 후</small></div>'+
+    '<div class="num-c"><strong>최대 7일</strong><span>상대 학생 분리</span><small>주말·공휴일 포함</small></div>'+
+    '</div>'+
+    '<div class="ib"><strong>신고가 접수되었습니다</strong><br>학교는 사건을 알게 된 날부터 <b>14일 이내</b>(필요하면 7일 연장)에 사안조사와 학교장 자체해결 여부 결정, 또는 심의위원회 개최 요청까지 마쳐야 합니다.</div>'+
     '<p class="sh bl">지금 챙겨야 할 것</p>'+
-    '<ul class="cl">'+
-    '<li><span class="ci">·</span><span>신체 피해가 있다면 지금이라도 <b>병원에 가서 진단서</b>를 받으세요. 2주 이상 진단서가 있으면 학교장 자체해결 대상에서 제외됩니다. 몸뿐 아니라 <b>마음의 치료</b>(정신건강의학과 등)가 2주 이상 필요하다는 진단서도 해당되며, <b>치료가 필요한 기간</b>이 적혀 있어야 합니다.</span></li>'+
-    '<li><span class="ci">·</span><span>메시지, 사진, 동영상 등 <b>증거를 별도 저장</b>해 두세요. 원본은 삭제하지 마세요. (아래 \'증거는 어떻게 모아 두나요?\' 참고)</span></li>'+
-    '<li><span class="ci">·</span><span>보복이나 추가 피해가 있으면 바로 학교에 알리고 <b>분리를 요청</b>하세요. 분리할지와 방법은 학교가 정하며, 받아들여지는 조건은 아래 \'분리\' 질문들을 참고하세요.</span></li>'+
-    '<li><span class="ci">·</span><span>성 관련 사안은 <b>예외 없이 학교가 수사기관에 바로 신고</b>합니다. 원하면 신원을 전면 비공개로 할 수 있습니다. 성폭력 피해라면 <b>몸을 씻지 말고</b> 그대로 병원이나 해바라기센터에 가세요.</span></li>'+
-    '<li><span class="ci">·</span><span>학교는 신고를 접수하면 바로 상대 학생에게 <b>접촉·협박·보복 금지(제2호)</b> 조치를 합니다. 이 조치는 처벌이 아니라 보호를 위한 것이어서 상대 학생 학생부에 적히지 않습니다.</span></li>'+
-    '<li><span class="ci">·</span><span>SNS·단체대화방에 퍼진 글이나 사진은 캡처해 둔 뒤 해당 서비스 회사에 <b>차단·삭제를 요청</b>할 수 있습니다. "○○초 대신 전해드립니다" 같은 <b>익명 게시판</b> 글도 마찬가지입니다. 딥페이크 등 촬영물은 나라에 <b>삭제 지원</b>을 요청할 수 있고, 비용은 가해 학생 측이 부담합니다.</span></li>'+
+    '<ul class="ck">'+
+    '<li><div class="ck-h"><span class="ck-t">병원에서 진단서 받기</span><span class="ck-tag">2주 이상이면 중요</span></div>'+
+      '<p class="ck-d">다친 곳이 있으면 지금이라도 병원에 가서 진단서를 받으세요.</p>'+
+      '<details class="ck-more"><summary>자세히</summary><div class="ck-x">2주 이상 진단서가 있으면 학교장 자체해결 대상에서 제외됩니다. 몸뿐 아니라 <b>마음의 치료</b>(정신건강의학과 등)가 2주 이상 필요하다는 진단서도 해당되며, <b>치료가 필요한 기간</b>이 적혀 있어야 합니다.</div></details></li>'+
+    '<li><div class="ck-h"><span class="ck-t">증거는 지우지 말고 따로 저장하기</span></div>'+
+      '<p class="ck-d">메시지, 사진, 동영상을 따로 저장해 두세요. 원본은 삭제하지 마세요.</p>'+
+      '<details class="ck-more"><summary>자세히</summary><div class="ck-x">캡처하는 법, 기록 노트 쓰는 법, 학교 CCTV 열람은 아래 \'증거는 어떻게 모아 두나요?\'를 보세요.</div></details></li>'+
+    '<li><div class="ck-h"><span class="ck-t">보복·추가 피해는 바로 학교에 알리기</span></div>'+
+      '<p class="ck-d">필요하면 학교에 상대 학생과의 <b>분리</b>를 요청하세요.</p>'+
+      '<details class="ck-more"><summary>자세히</summary><div class="ck-x">분리할지와 방법은 학교가 정합니다. 받아들여지는 조건은 아래 \'분리\' 질문들을 참고하세요.</div></details></li>'+
     '</ul>'+
-    '<div class="ib"><strong>경찰 신고와 학교 신고는 따로 진행됩니다</strong><br>경찰에 신고(형사 절차)해도 학교의 학교폭력 절차(교육·보호)는 멈추지 않고 그대로 진행됩니다. 둘 중 하나만 선택해야 하는 것이 아닙니다.</div>'+
-    '<div class="ib or"><strong>신고 뒤 보복이나 2차 피해가 생기면</strong><br>· 단체대화방이나 SNS에 <b>신고자를 찾는 글</b>·위협 메시지가 올라옴<br>· 반에서 소문을 퍼뜨리거나 말을 걸지 않는 등 <b>따돌림</b>이 시작됨<br>· 아이 이름이 밖으로 <b>새어 나감</b><br>이런 일이 있으면 <b>지우기 전에 화면을 캡처</b>해 바로 학교에 알리세요. 신고에 대한 보복행위는 금지되어 있어 <b>새로운 사안으로 따로 접수</b>됩니다.</div>'+
-    '<div class="ib pu"><strong>장애가 있는 아이라면</strong><br>조사 때 보호자·신뢰관계인 동석, 특수교육 전문가의 도움을 요청할 수 있습니다. <a href="javascript:void(0)" onclick="goSc(\'s-dis\')" style="color:var(--purple);font-weight:700">장애 학생 보호자 안내 보기 →</a></div>'+
+    '<p class="sh bl">학교가 바로 하는 일</p>'+
+    '<ul class="ck">'+
+    '<li><div class="ck-h"><span class="ck-t">상대 학생 접촉·협박·보복 금지</span><span class="ck-tag">제2호</span></div>'+
+      '<p class="ck-d">학교는 신고를 접수하면 바로 상대 학생에게 이 조치를 합니다.</p>'+
+      '<details class="ck-more"><summary>자세히</summary><div class="ck-x">이 조치는 처벌이 아니라 보호를 위한 것이어서 상대 학생 학생부에 적히지 않습니다.</div></details></li>'+
+    '</ul>'+
+    '<p class="sh bl">이럴 땐 눌러 보세요</p>'+
+    '<p class="tile-hint">해당하는 상황을 누르면 안내가 열립니다.</p>'+
+    '<div class="tiles">'+
+    '<button type="button" class="tile" data-p="tp1-sex" aria-expanded="false" onclick="tileTog(this)">'+IC('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>')+'성 관련 일이에요</button>'+
+    '<button type="button" class="tile" data-p="tp1-sns" aria-expanded="false" onclick="tileTog(this)">'+IC('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>')+'SNS에 퍼졌어요</button>'+
+    '<button type="button" class="tile" data-p="tp1-rev" aria-expanded="false" onclick="tileTog(this)">'+IC('<path d="M12 3.5l9 16H3z"/><path d="M12 10v4.5M12 17.3h.01"/>')+'보복이 걱정돼요</button>'+
+    '<button type="button" class="tile" data-p="tp1-pol" aria-expanded="false" onclick="tileTog(this)">'+IC('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12h6M12 9v6"/>')+'경찰에도 신고했어요</button>'+
+    '<button type="button" class="tile" data-p="tp1-dis" aria-expanded="false" onclick="tileTog(this)">'+IC('<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>')+'아이에게 장애가 있어요</button>'+
+    '</div>'+
+    '<div class="tile-ps">'+
+    '<div class="tile-p" id="tp1-sex"><div class="ib or"><strong>성 관련 일이라면</strong><br>· 성 관련 사안은 <b>예외 없이</b> 학교가 수사기관에 바로 신고합니다.<br>· 원하면 아이 신원을 <b>전면 비공개</b>로 할 수 있습니다.<br>· 성폭력 피해라면 <b>몸을 씻지 말고</b> 그대로 병원이나 해바라기센터에 가세요.</div></div>'+
+    '<div class="tile-p" id="tp1-sns"><div class="ib"><strong>SNS·단체대화방에 퍼졌다면</strong><br>· 글이나 사진을 <b>캡처해 둔 뒤</b> 해당 서비스 회사에 차단·삭제를 요청할 수 있습니다.<br>· "○○초 대신 전해드립니다" 같은 <b>익명 게시판</b> 글도 마찬가지입니다.<br>· 딥페이크 등 촬영물은 나라에 <b>삭제 지원</b>을 요청할 수 있고, 비용은 가해 학생 측이 부담합니다.</div></div>'+
+    '<div class="tile-p" id="tp1-rev"><div class="ib or"><strong>신고 뒤 보복이나 2차 피해가 생기면</strong><br>· 단체대화방이나 SNS에 <b>신고자를 찾는 글</b>·위협 메시지가 올라옴<br>· 반에서 소문을 퍼뜨리거나 말을 걸지 않는 등 <b>따돌림</b>이 시작됨<br>· 아이 이름이 밖으로 <b>새어 나감</b><br>이런 일이 있으면 <b>지우기 전에 화면을 캡처</b>해 바로 학교에 알리세요. 신고에 대한 보복행위는 금지되어 있어 <b>새로운 사안으로 따로 접수</b>됩니다.</div></div>'+
+    '<div class="tile-p" id="tp1-pol"><div class="ib"><strong>경찰 신고와 학교 신고는 따로 진행됩니다</strong><br>경찰에 신고(형사 절차)해도 학교의 학교폭력 절차(교육·보호)는 멈추지 않고 그대로 진행됩니다. 둘 중 하나만 선택해야 하는 것이 아닙니다.</div></div>'+
+    '<div class="tile-p" id="tp1-dis"><div class="ib pu"><strong>장애가 있는 아이라면</strong><br>조사 때 보호자·신뢰관계인 동석, 특수교육 전문가의 도움을 요청할 수 있습니다. <a href="javascript:void(0)" onclick="goSc(\'s-dis\')" style="color:var(--purple);font-weight:700">장애 학생 보호자 안내 보기 →</a></div></div>'+
+    '</div>'+
+    '<p class="sh bl">더 궁금한 점</p>'+
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">증거는 어떻게 모아 두나요? <span class="ar">▼</span></button><div class="acc-b">'+EVID_BODY+'</div></div>'+
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">학교 CCTV 영상을 볼 수 있나요? <span class="ar">▼</span></button><div class="acc-b">'+CCTV_BODY+'</div></div>'+
     '<div class="acc"><button class="acc-h" onclick="toggleAcc(this)">학교폭력은 어디에 신고하나요? <span class="ar">▼</span></button><div class="acc-b">담임교사나 학교폭력 책임교사 등 <b>학교</b>에 말이나 글로 신고하면 됩니다. 정해진 양식이 없어도 됩니다.<br>급하면 <b>117(학교폭력 신고센터)</b>나 <b>112(경찰)</b>에도 신고할 수 있습니다.<br>신고를 받은 학교는 지체 없이 학교폭력제로센터(교육지원청)에 보고해야 합니다.</div></div>'+
@@ -1468,7 +1553,7 @@ var ROLE_LB={v:'피해 관련',p:'가해 관련',b:'서로 다툼',w:'목격·�
 var SC_INFO={'s-home':['x','처음 화면'],'s-v-sel':['v','피해 관련 학생 보호자'],'s-p-sel':['p','가해 관련 학생 보호자'],
   's-b-sel':['b','서로 다툰 일·잘 모르겠어요'],'s-w-sel':['w','목격·신고 학생 보호자'],'s-dis':['x','장애가 있는 아이'],
   's-type':['x','이것도 학교폭력인가요?'],'s-help':['x','도움받을 수 있는 곳'],'s-word':['x','낯선 말 풀이']};
-var BLK='.ib, .cl li, .acc, .mg tbody tr, .tli';
+var BLK='.ib, .cl li, .ck > li, .num-c, .acc, .mg tbody tr, .tli';
 var SIDX=null, SCORPUS='';
 
 function nz(t){ return String(t||'').toLowerCase().replace(/[\s ]+/g,''); }
@@ -1485,7 +1570,7 @@ function escH(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&a
 /* 안내 덩어리(상자·목록 한 줄·접는 질문·표 한 줄·단계) 모으기. 덩어리 안의 덩어리는 빼고 바깥 것만 */
 function blocksOf(root){
   return [].filter.call(root.querySelectorAll(BLK),function(el){
-    if(el.closest('.site-foot, .lic-ov, .dday-wrap, .home-srch')) return false;
+    if(el.closest('.site-foot, .lic-ov, .dday-wrap, .home-srch, .sum')) return false;
     var up=el.parentElement&&el.parentElement.closest(BLK);
     return !(up&&root.contains(up));
   });
@@ -1506,6 +1591,8 @@ function headBody(el){
   else if(el.matches('.ib')){ var s=el.querySelector(':scope > strong, :scope > .ln:first-child > strong'); if(s){ head=txt(s); body=body.slice(head.length).trim()||body; } }
   else if(el.matches('.tli')){ head=txt(el.querySelector('.tt')); body=txt(el.querySelector('.tp'))+'\n'+txt(el.querySelector('.tb'),true); }
   else if(el.matches('tr')){ var td=el.children; head=(td[0]?txt(td[0])+' ':'')+(td[1]?txt(td[1]):''); body=[].slice.call(td,2).map(function(x){return txt(x);}).join(' · '); }
+  else if(el.matches('.ck > li')){ var t=el.querySelector('.ck-t'), g=el.querySelector('.ck-tag'); head=txt(t)+(g?' ('+txt(g)+')':''); body=[txt(el.querySelector('.ck-d'),true),txt(el.querySelector('.ck-x'),true)].filter(Boolean).join('\n'); }
+  else if(el.matches('.num-c')){ head=txt(el.querySelector('strong'))+' — '+txt(el.querySelector('span')); body=txt(el.querySelector('small')); }
   else if(el.matches('li')){ body=body.replace(/^[·\d]\s*/,''); }
   return {head:head, body:body};
 }
@@ -1730,15 +1817,24 @@ function flashEl(el){
 function openAccOf(el){
   if(el&&el.matches('.acc')){ var h=el.querySelector('.acc-h'); if(h&&!h.classList.contains('open')) toggleAcc(h); }
 }
+/* 찾아간 자리가 접힌 곳(질문·자세히·타일) 안이면 펼치기 */
+function reveal(el){
+  if(!el) return;
+  openAccOf(el);
+  if(el.querySelectorAll) el.querySelectorAll('details').forEach(function(d){ d.open=true; });
+  var d=el.closest('details'); if(d) d.open=true;
+  var tp=el.closest('.tile-p');
+  if(tp&&!tp.classList.contains('on')){ var b=document.querySelector('.tile[data-p="'+tp.id+'"]'); if(b) tileTog(b); }
+}
 function goHit(e){
   if(!e) return;
   var g=e.go;
   if(g.t==='det'){
     var m=g.k.split('_'); goDet(m[0],m[1]);
-    if(g.i>=0){ var el=blocksOf(document.getElementById('det-body'))[g.i]; openAccOf(el); flashEl(el); }
+    if(g.i>=0){ var el=blocksOf(document.getElementById('det-body'))[g.i]; reveal(el); flashEl(el); }
   } else {
     goSc(g.id);
-    if(g.el){ openAccOf(g.el); flashEl(g.el); }
+    if(g.el){ reveal(g.el); flashEl(g.el); }
   }
 }
 function pushSearch(q){
