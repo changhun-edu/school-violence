@@ -349,8 +349,37 @@ header{padding-left:56px;padding-right:56px}
 .sr-more{display:block;width:100%;margin:4px 0 10px;padding:11px;border:1.5px dashed var(--sky2);border-radius:10px;
   background:#F7FAFD;color:var(--blue2);font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
 .sr-more:hover{background:var(--sky)}
-.sr-line{display:block}
-.sr-line+.sr-line{margin-top:3px}
+/* 결과: 미리보기 2줄 · 입장 단추 · 용어 뜻 · 한눈에 숫자 */
+.sr-snip{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.sr-q{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--blue2);color:#fff;
+  font-size:.74rem;font-weight:900;margin-right:7px;vertical-align:2px}
+.sr-filt{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.sr-f{border:1.5px solid var(--gray1);background:var(--white);color:var(--dark);border-radius:18px;padding:6px 12px;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.sr-f span{font-size:.78rem;color:var(--gray3);margin-left:2px}
+.sr-f:hover{border-color:var(--sky2);background:#F7FAFD}
+.sr-f.on{background:var(--blue2);border-color:var(--blue2);color:#fff}.sr-f.on span{color:rgba(255,255,255,.8)}
+.sr-f.f-v.on{background:var(--blue);border-color:var(--blue)}.sr-f.f-p.on{background:var(--orange);border-color:var(--orange)}
+.sr-f.f-b.on{background:var(--green);border-color:var(--green)}.sr-f.f-w.on{background:var(--purple);border-color:var(--purple)}
+.sr-term{display:block;width:100%;text-align:left;font-family:inherit;color:var(--dark);cursor:pointer;margin-bottom:12px;
+  background:linear-gradient(160deg,#F4F8FC,#E8F0F8);border:2px solid var(--sky2);border-radius:12px;padding:15px 16px 13px;box-shadow:var(--sh)}
+.sr-term:hover{border-color:var(--blue)}
+.sr-term-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px}
+.sr-term-n{font-size:1.15rem;font-weight:900;color:var(--blue2)}
+.sr-term-q{font-size:1rem;font-weight:700;color:var(--gray3);margin-left:1px}
+.sr-term-h .term-w{margin-left:auto;align-self:center}
+.sr-term-in{display:block;font-size:.8rem;color:var(--gray3);margin-top:2px}
+.sr-term-d{display:block;font-size:.98rem;font-weight:700;line-height:1.55;margin-top:6px;word-break:keep-all}
+.sr-tfs{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--sky2)}
+.sr-tf{font-size:.88rem;color:#4A4540;line-height:1.55;word-break:keep-all}
+.sr-tf b{display:inline-block;min-width:62px;font-size:.78rem;color:var(--blue2)}
+.sr-term-go{display:block;font-size:.84rem;font-weight:700;color:var(--blue);margin-top:9px}
+.sr-nums{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;padding:10px 12px;background:var(--white);border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.sr-nums-t{font-size:.8rem;font-weight:800;color:var(--gray3);margin-right:4px}
+.sr-num{display:inline-flex;align-items:baseline;gap:5px;border:1px solid #EAD9A6;background:#FDF3D8;color:#5A4410;border-radius:8px;padding:4px 10px;
+  font-family:inherit;font-size:.86rem;cursor:pointer}
+.sr-num b{font-weight:900;color:#7A5A10}
+.sr-num:hover{border-color:var(--gold)}
+.sr-empty2{background:var(--white);border-radius:10px;padding:14px 16px;color:var(--gray3);font-size:.92rem}
 .sr-path{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:.78rem;color:var(--gray3);margin-bottom:5px}
 .sr-tag{font-weight:800;border-radius:4px;padding:1px 7px;background:var(--lemon);color:var(--gold)}
 .sr-tag.t-v{background:#EEF4FB;color:var(--blue)}.sr-tag.t-p{background:#FBF2EC;color:var(--orange)}
@@ -904,7 +933,7 @@ window.addEventListener('load',function(){
     showSc('s-search');
     var hits=runSearch(q,true);
     /* 바로가기(?q=)로 왔는데 결과가 하나뿐이면 그 자리로 바로 이동 */
-    if(!sc&&q&&hits.length===1&&!hits.partial) goHit(hits[0].e);
+    if(!sc&&q&&hits.length===1&&!hits.partial&&!hits.term) goHit(hits[0].e);
     return;
   }
   if(sc&&sc!=='s-search'&&document.getElementById(sc)){
@@ -1667,7 +1696,23 @@ function headBody(el){
   else if(el.matches('li')){ body=body.replace(/^[·\d]\s*/,''); }
   return {head:head, body:body};
 }
+function kindOf(el){
+  return el.matches('.acc')?'q':el.matches('.term')?'term':el.matches('.num-c')?'num':el.matches('.cmp-c')?'cmp':'item';
+}
+function extraOf(el,o){
+  o.kind=kindOf(el);
+  if(o.kind==='num') o.num=[txt(el.querySelector('strong')),txt(el.querySelector('span'))];
+  if(o.kind==='term'){
+    var w=el.querySelector('.term-w'), a=el.querySelector('.term-a'), n=txt(el.querySelector('.term-n'));
+    var parts=n.split('·').concat(a?txt(a).split(','):[]).map(function(x){return x.trim();}).filter(function(x){return nz(x).length>=2;});
+    var names=parts.map(nz); names.push(nz(n)); parts.push(n);
+    o.t={n:n,w:w?txt(w):'',wc:w?(w.className.match(/w-\w/)||['w-x'])[0]:'w-x',d:txt(el.querySelector('.term-d')),
+      f:[].map.call(el.querySelectorAll('.term-x dt'),function(dt){ return [txt(dt),txt(dt.nextElementSibling,true).replace(/\n+/g,' · ')]; }),names:names,parts:parts};
+  }
+  return o;
+}
 function addEntry(o){
+  o.kind=o.kind||'item';
   o.n=nz(o.head+' '+o.body); o.nh=nz(o.head); o.np=nz(o.page+' '+(o.role==='x'?'':ROLE_LB[o.role])); o.ns=nz(o.sec);
   SIDX.push(o); SCORPUS+=o.np+'|'+o.ns+'|'+o.n+'\n';
 }
@@ -1680,7 +1725,7 @@ function buildIndex(){
     addEntry({role:role,page:d.title,sec:'',head:d.title,body:txt(box.querySelector('.ib'),true)||d.steps.join(' · '),go:{t:'det',k:k,i:-1},pg:1});
     blocksOf(box).forEach(function(el,i){
       var hb=headBody(el);
-      addEntry({role:role,page:d.title,sec:secOf(el,box),head:hb.head,body:hb.body,go:{t:'det',k:k,i:i}});
+      addEntry(extraOf(el,{role:role,page:d.title,sec:secOf(el,box),head:hb.head,body:hb.body,go:{t:'det',k:k,i:i}}));
     });
   });
   // ② 고정 화면
@@ -1689,7 +1734,7 @@ function buildIndex(){
     var wrap=sc.querySelector('.wrap')||sc;
     blocksOf(wrap).forEach(function(el){
       var hb=headBody(el);
-      addEntry({role:SC_INFO[id][0],page:SC_INFO[id][1],sec:secOf(el,wrap),head:hb.head,body:hb.body,go:{t:'sc',id:id,el:el}});
+      addEntry(extraOf(el,{role:SC_INFO[id][0],page:SC_INFO[id][1],sec:secOf(el,wrap),head:hb.head,body:hb.body,go:{t:'sc',id:id,el:el}}));
     });
   });
   // ③ 자가진단
@@ -1769,8 +1814,14 @@ function doSearch(q){
       });
       if(hit){ m++; sc+=s; if(o) om++; }
     });
-    if(m){ if(e.pg) sc-=3; res.push({e:e,m:m,om:om,s:sc}); }
+    if(m){ if(e.pg) sc-=3; if(e.kind==='q') sc+=4; res.push({e:e,m:m,om:om,s:sc}); }
   });
+  /* A. 숫자 카드는 목록에서 빼서 '한눈에 숫자'로 */
+  var nums=res.filter(function(r){ return r.e.kind==='num'&&r.m===G.length; }).map(function(r){ return {e:r.e,roles:[r.e.role]}; }).slice(0,4);
+  res=res.filter(function(r){ return r.e.kind!=='num'; });
+  /* B. 검색어가 용어 이름이면 그 뜻을 맨 위에 */
+  var term=findTerm(q,G);
+  if(term) res=res.filter(function(r){ return r.e!==term; });
   var full=res.filter(function(r){return r.m===G.length;}), partial=false, list=full, extra=[];
   if(!full.length&&G.length>1){ list=res; partial=true; }
   else {
@@ -1791,8 +1842,20 @@ function doSearch(q){
     return out;
   }
   var hits=dedup(list).slice(0,40), ex=dedup(extra).slice(0,Math.max(0,40-hits.length));
-  hits.partial=partial; hits.extra=ex;
+  hits.partial=partial; hits.extra=ex; hits.nums=nums; hits.term=term;
   return {groups:G,hits:hits};
+}
+function findTerm(q,G){
+  var nq=nz(phraseFix(q)), alts=[]; G.forEach(function(g){ alts=alts.concat(g); });
+  var terms=SIDX.filter(function(e){ return e.kind==='term'; });
+  function got(e,n){ var i=e.t.names.indexOf(n); e.t.hit=i>=0?e.t.parts[i]:e.t.n; return e; }
+  var i,j;
+  for(i=0;i<terms.length;i++) for(j=0;j<terms[i].t.names.length;j++) if(terms[i].t.names[j]===nq) return got(terms[i],nq);
+  for(i=0;i<terms.length;i++) for(j=0;j<terms[i].t.names.length;j++){ var n=terms[i].t.names[j]; if(alts.indexOf(n)>=0) return got(terms[i],n); }
+  var inQ=[]; terms.forEach(function(e){ e.t.names.forEach(function(n){ if(nq.indexOf(n)>=0) inQ.push([n.length,e,n]); }); });
+  if(inQ.length){ inQ.sort(function(a,b){return b[0]-a[0];}); return got(inQ[0][1],inQ[0][2]); }
+  if(nq.length>=2){ var inN=terms.filter(function(e){ return e.t.names.some(function(n){ return n.indexOf(nq)>=0; }); }); if(inN.length===1){ inN[0].t.hit=inN[0].t.n; return inN[0]; } }
+  return null;
 }
 
 /* 글 속 찾은 말에 형광펜 — 띄어쓰기를 건너 칠하지 않고, 한 곳에 최대 3군데까지 */
@@ -1824,9 +1887,10 @@ function hl(text,alts,win,maxMarks){
 function snippet(body,alts){
   var ss=[];
   String(body).split(/\n+/).forEach(function(line){ line.split(/(?<=[.?!])\s+/).forEach(function(x){ x=x.trim(); if(x) ss.push(x); }); });
+  ss=ss.filter(function(x){ return !/^[①-⑳]/.test(x); }).map(function(x){ return x.replace(/^[·\-]\s*/,''); });
   var pick=ss.filter(function(x){ var n=nz(x); return alts.some(function(a){ return a&&n.indexOf(a)>=0; }); }).slice(0,2);
   if(!pick.length) pick=ss.slice(0,1);
-  return pick.map(function(x){ return '<span class="sr-line">'+hl(x,alts,130,3)+'</span>'; }).join('');
+  return hl(pick.join(' '),alts,0,3);
 }
 
 var SHITS=[], STIMER=null;
@@ -1836,50 +1900,88 @@ function renderChips(){
     CHIPS.slice(0,id==='home-chips'?6:CHIPS.length).forEach(function(c){ var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=c; b.onclick=function(){ chipSearch(c); }; box.appendChild(b); });
   });
 }
+var SR=null, SF='all';
+var ROLE_ALL=['v','p','b','w','x'], ROLE_NM={all:'전체',v:'피해 관련',p:'가해 관련',b:'서로 다툼',w:'목격·신고',x:'공통'};
 function runSearch(q,setInput){
   q=String(q||'').trim();
   var inp=document.getElementById('sq2'); if(setInput&&inp) inp.value=q;
   var cnt=document.getElementById('sr-count'), list=document.getElementById('sr-list');
-  if(!q){ SHITS=[]; cnt.textContent='찾고 싶은 말을 입력하거나 아래 낱말을 눌러 보세요.'; list.innerHTML=''; return SHITS; }
-  var r=doSearch(q); SHITS=r.hits;
+  if(!q){ SR=null; SHITS=[]; cnt.textContent='찾고 싶은 말을 입력하거나 아래 낱말을 눌러 보세요.'; list.innerHTML=''; return SHITS; }
+  var r=doSearch(q);
   var alts=[]; r.groups.forEach(function(g){ alts=alts.concat(g); }); alts.sort(function(a,b){return b.length-a.length;});
-  if(!SHITS.length){
-    cnt.textContent='';
+  SR={q:q,alts:alts,main:r.hits,extra:r.hits.extra||[],nums:r.hits.nums||[],term:r.hits.term||null,partial:r.hits.partial};
+  SF='all';
+  var res=SR.main.concat(SR.extra); res.partial=SR.partial; res.term=SR.term;
+  if(!res.length&&!SR.term&&!SR.nums.length){
+    SHITS=[]; cnt.textContent='';
     list.innerHTML='<div class="sr-empty"><b>\''+escH(q)+'\'</b>에 맞는 안내를 찾지 못했어요.<br>· 낱말을 짧게 줄이거나 다른 말로 바꿔 보세요 (예: \'생기부\' → \'학생부\')<br>· 위의 추천 낱말을 눌러 보세요<br>· 궁금한 점은 <b>담임교사나 학교폭력 책임교사</b>에게 문의하세요. '+
       '<a href="javascript:void(0)" onclick="goSc(\'s-help\')" style="color:var(--blue);font-weight:700">도움받을 수 있는 곳 보기 →</a></div>';
-    return SHITS;
+    return res;
   }
-  var main=r.hits, extra=r.hits.extra||[], total=main.length+extra.length, SHOW=5;
-  SHITS=main.concat(extra); SHITS.partial=main.partial;
-  cnt.innerHTML='<b>\''+escH(q)+'\'</b> 관련 안내 <b>'+total+'</b>건';
-  function item(h,i){
-    var e=h.e, head=e.head||e.sec||e.page, body=e.body;
+  renderResults();
+  return res;
+}
+function setSF(k){ SF=k; renderResults(); }
+/* 받침 있으면 '이란', 없으면 '란' */
+function ranOf(w){ var c=w.charCodeAt(w.length-1); return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이란?':'란?'; }
+function renderResults(){
+  var R=SR, cnt=document.getElementById('sr-count'), list=document.getElementById('sr-list'), alts=R.alts;
+  var all=R.main.concat(R.extra), c={all:all.length};
+  ROLE_ALL.forEach(function(ro){ c[ro]=all.filter(function(h){ return h.roles.indexOf(ro)>=0; }).length; });
+  function on(h){ return SF==='all'||h.roles.indexOf(SF)>=0; }
+  SHITS=[]; function ix(h){ SHITS.push(h); return SHITS.length-1; }
+  cnt.innerHTML='<b>\''+escH(R.q)+'\'</b> 관련 안내 <b>'+all.length+'</b>건'+(R.term?' · 용어 뜻 1건':'');
+  var html='';
+  /* C. 입장별 거르기 */
+  if(all.length>1&&ROLE_ALL.filter(function(ro){return c[ro];}).length>1){
+    html+='<div class="sr-filt" role="tablist" aria-label="입장별로 보기">'+['all'].concat(ROLE_ALL).filter(function(k){ return k==='all'||c[k]; }).map(function(k){
+      return '<button type="button" class="sr-f f-'+k+(SF===k?' on':'')+'" aria-pressed="'+(SF===k)+'" onclick="setSF(\''+k+'\')">'+ROLE_NM[k]+' <span>'+c[k]+'</span></button>';
+    }).join('')+'</div>';
+  }
+  if(R.partial) html+='<p class="sr-note">입력한 낱말이 모두 함께 나오는 안내가 없어, 일부 낱말만 맞는 안내를 보여 드려요.</p>';
+  /* B. 용어 뜻 */
+  if(R.term){
+    var t=R.term.t, nm=(t.hit||t.n).trim();
+    var fs=t.f.slice(0,2).map(function(f){ var v=f[1].replace(/\s+/g,' '); return '<span class="sr-tf"><b>'+escH(f[0])+'</b> '+escH(v.length>48?v.slice(0,47)+'…':v)+'</span>'; }).join('');
+    html+='<p class="sr-lb">이 말의 뜻</p><button type="button" class="sr-term" onclick="goHit(SHITS['+ix({e:R.term,roles:['x']})+'].e)">'+
+      '<span class="sr-term-h"><span class="sr-term-n">'+escH(nm)+'<span class="sr-term-q">'+ranOf(nm)+'</span></span>'+(t.w?'<span class="term-w '+t.wc+'">'+escH(t.w)+'</span>':'')+'</span>'+
+      (nz(nm)!==nz(t.n)?'<span class="sr-term-in">「'+escH(t.n)+'」 항목</span>':'')+
+      '<span class="sr-term-d">'+escH(t.d)+'</span>'+(fs?'<span class="sr-tfs">'+fs+'</span>':'')+
+      '<span class="sr-term-go">낯선 말 풀이에서 자세히 보기 →</span></button>';
+  }
+  /* A. 한눈에 숫자 */
+  if(R.nums.length){
+    html+='<div class="sr-nums"><span class="sr-nums-t">한눈에 숫자</span>'+R.nums.map(function(h){
+      return '<button type="button" class="sr-num" onclick="goHit(SHITS['+ix(h)+'].e)"><b>'+escH(h.e.num[0])+'</b>'+escH(h.e.num[1])+'</button>';
+    }).join('')+'</div>';
+  }
+  var main=R.main.filter(on), extra=R.extra.filter(on), total=main.length+extra.length, SHOW=5;
+  if(!total){ if(all.length) html+='<p class="sr-empty2">이 입장에 맞는 안내가 없어요. 다른 단추를 눌러 보세요.</p>'; list.innerHTML=html; return; }
+  function item(h,best){
+    var i=ix(h), e=h.e, head=e.head||e.sec||e.page, body=e.body;
     if(nz(body)===nz(head)) body='';
     var tags=h.roles.map(function(ro){ return '<span class="sr-tag t-'+ro+'">'+ROLE_LB[ro]+'</span>'; }).join('');
-    return '<button type="button" class="sr-item '+e.role+(i===0?' best':'')+'" onclick="goHit(SHITS['+i+'].e)">'+
-      '<span class="sr-path">'+tags+escH(e.page)+(e.sec&&e.sec!==head?' › '+escH(e.sec):'')+'</span>'+
-      '<span class="sr-head">'+hl(head,alts,0,3)+'</span>'+
+    return '<button type="button" class="sr-item '+e.role+(best?' best':'')+'" onclick="goHit(SHITS['+i+'].e)">'+
+      '<span class="sr-path">'+tags+escH(e.page)+'</span>'+
+      '<span class="sr-head">'+(e.kind==='q'?'<span class="sr-q">Q</span>':'')+hl(head,alts,0,3)+'</span>'+
       (body?'<span class="sr-snip">'+snippet(body,alts)+'</span>':'')+'</button>';
   }
-  var html=main.partial?'<p class="sr-note">입력한 낱말이 모두 함께 나오는 안내가 없어, 일부 낱말만 맞는 안내를 보여 드려요.</p>':'';
-  html+='<p class="sr-lb">가장 가까운 안내</p>'+item(main[0],0);
-  var rest='';
-  main.forEach(function(h,i){ if(i>0) rest+=item(h,i); });
-  if(extra.length){ rest+='<p class="sr-lb sub">비슷한 말로 찾은 안내</p>'; extra.forEach(function(h,j){ rest+=item(h,main.length+j); }); }
-  /* 처음엔 5건만 보이고 나머지는 '더 보기' */
-  var shown=0, vis='', hid='';
-  rest.split(/(?=<button type="button" class="sr-item|<p class="sr-lb sub">)/).forEach(function(chunk){
-    if(!chunk) return;
-    var isItem=chunk.indexOf('<button')===0;
-    if(shown<SHOW-1&&(isItem||vis)) { vis+=chunk; if(isItem) shown++; } else hid+=chunk;
-  });
+  var first=main[0]||extra[0];
+  html+='<p class="sr-lb">'+(R.term?'관련 안내':'가장 가까운 안내')+'</p>'+item(first,!R.term);
+  var restMain=main.filter(function(h){return h!==first;}), restEx=extra.filter(function(h){return h!==first;});
+  var vis='', hid='', shown=0;
+  restMain.forEach(function(h){ if(shown<SHOW-1){ vis+=item(h); shown++; } else hid+=item(h); });
+  if(restEx.length){
+    var lb='<p class="sr-lb sub">비슷한 말로 찾은 안내</p>', ex='';
+    restEx.forEach(function(h){ ex+=item(h); });
+    if(shown<SHOW-1&&!hid) vis+=lb+ex; else hid+=lb+ex;
+  }
   html+=vis;
   if(hid){
     var n=total-1-shown;
     html+='<button type="button" class="sr-more" onclick="this.nextElementSibling.style.display=\'block\';this.remove()">관련 안내 '+n+'건 더 보기 ▼</button><div style="display:none">'+hid+'</div>';
   }
   list.innerHTML=html;
-  return SHITS;
 }
 function flashEl(el){
   if(!el) return;
